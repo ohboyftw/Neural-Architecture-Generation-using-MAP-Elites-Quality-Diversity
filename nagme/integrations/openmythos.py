@@ -285,3 +285,35 @@ def random_mythos_genome(rng: random.Random | None = None,
         attn_type=rng.choice(ATTN_TYPES),
         locked=locked or LockedDims(),
     )
+
+
+def openmythos_spectral_evaluator(
+    model_factory,
+    dataset_factory,
+    num_steps: int = 500,
+    abort_threshold: float = 50.0,
+    device: str = "cuda",
+    learning_rate: float = 1e-3,
+):
+    """Return a SpectralProxyFitness evaluator configured for OpenMythos.
+
+    model_factory: Callable[MythosGenome, torch.nn.Module] — builds the model.
+    dataset_factory: Callable[[], DataLoader] — supplies pretraining data.
+
+    Defaults match IMPLEMENTATION_PLAN.md §A4 (500 steps, threshold 50.0).
+    """
+    from nagme.evaluators import SpectralProxyFitness
+
+    if SpectralProxyFitness is None:  # torch missing
+        raise ImportError(
+            "openmythos_spectral_evaluator requires torch. "
+            "pip install 'nagme[vision]' or `pip install torch`."
+        )
+    return SpectralProxyFitness(
+        model_factory=model_factory,
+        dataset_factory=dataset_factory,
+        num_steps=num_steps,
+        abort_threshold=abort_threshold,
+        device=device,
+        learning_rate=learning_rate,
+    )

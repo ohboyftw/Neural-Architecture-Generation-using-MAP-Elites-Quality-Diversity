@@ -262,3 +262,22 @@ def load_nats_bench(path: str | Path) -> Any:
     if not p.exists():
         raise FileNotFoundError(f"NATS-Bench file not found: {p}")
     return create(str(p), "tss", fast_mode=True, verbose=False)
+
+
+def nb201_synthetic_evaluator():
+    """Return a SyntheticFitness-style evaluator wrapping the legacy closure."""
+    from nagme.core import FunctionEvaluator
+
+    return FunctionEvaluator(synthetic_fitness)
+
+
+def nb201_cached_evaluator(
+    api: Any,
+    dataset: Literal["cifar10", "cifar100", "ImageNet16-120"] = "cifar10",
+    metric: Literal["test-accuracy", "valid-accuracy"] = "test-accuracy",
+    epoch: int = 200,
+):
+    """Return a CachedFitness evaluator wrapping the NATS-Bench API."""
+    from nagme.evaluators import CachedFitness
+
+    return CachedFitness.from_nb201(api=api, dataset=dataset, metric=metric, epoch=epoch)
