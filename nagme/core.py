@@ -62,3 +62,76 @@ class FitnessResult(BaseModel):
 
 FitnessFn: TypeAlias = Callable[[Any], FitnessResult]
 """B4: genome -> FitnessResult. Must never raise; failures populate `error`."""
+
+
+from contextlib import AbstractContextManager
+from typing import Generic
+
+
+@runtime_checkable
+class Evaluator(Protocol[G]):
+    """B6: stateful fitness evaluator with lifecycle hooks.
+
+    Prefer plain FitnessFn for stateless pure functions. Use Evaluator when
+    fitness computation needs setup (GPU warm-up, dataset prime, DB connect)
+    or teardown (cleanup, flush, close).
+    """
+
+    def setup(self) -> None: ...
+    def evaluate(self, genome: G) -> FitnessResult: ...
+    def teardown(self) -> None: ...
+
+
+class FunctionEvaluator(Generic[G]):
+    """Lift a plain FitnessFn into the Evaluator protocol. setup/teardown no-op."""
+
+    def __init__(self, fn: FitnessFn) -> None:
+        self._fn = fn
+
+    def setup(self) -> None:
+        return None
+
+    def evaluate(self, genome: G) -> FitnessResult:
+        return self._fn(genome)
+
+    def teardown(self) -> None:
+        return None
+
+
+def as_fitness_fn(evaluator: "Evaluator[G]") -> FitnessFn:
+    """Wrap an Evaluator's evaluate() as a FitnessFn that never raises.
+
+    Any exception from evaluator.evaluate() becomes a graceful
+    FitnessResult(score=-inf, error=repr(exc)). Use this to hand an
+    Evaluator to Searcher, which expects FitnessFn semantics.
+    """
+
+    def fn(genome):
+        try:
+            return evaluator.evaluate(genome)
+        except Exception as exc:  # boundary: enforce never-raises
+            return FitnessResult(
+                score=float("-inf"),
+                error=f"evaluator raised: {exc!r}",
+            )
+
+    return fn
+
+
+class EvaluatorContext(AbstractContextManager, Generic[G]):
+    """Context manager that runs setup() on enter and teardown() on exit.
+
+    Yields an `as_fitness_fn(evaluator)`-style FitnessFn so the body can
+    drive a Searcher without writing setup/teardown boilerplate.
+    """
+
+    def __init__(self, evaluator: "Evaluator[G]") -> None:
+        self._evaluator = evaluator
+
+    def __enter__(self) -> FitnessFn:
+        self._evaluator.setup()
+        return as_fitness_fn(self._evaluator)
+
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        self._evaluator.teardown()
+        return False  # do not suppress upstream exceptions
