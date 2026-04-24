@@ -19,6 +19,4 @@ class Runner(Protocol[G]):
       * Implementations must be safe to call repeatedly without re-setup.
     """
 
-    def evaluate_batch(
-        self, genomes: list[G], evaluator: Evaluator[G]
-    ) -> list[FitnessResult]: ...
+    def evaluate_batch(self, genomes: list[G], evaluator: Evaluator[G]) -> list[FitnessResult]: ...

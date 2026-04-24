@@ -13,7 +13,8 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, Callable, Generic, TypeVar
+from collections.abc import Callable
+from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
@@ -71,7 +72,11 @@ class DSPyMutator(Generic[G]):
             proposal: str = dspy.OutputField(desc="JSON: {field_name, new_value, rationale}")
 
         self._signature = ProposeMutation
-        self._predict = dspy.ChainOfThought(ProposeMutation, lm=lm) if lm else dspy.ChainOfThought(ProposeMutation)
+        self._predict = (
+            dspy.ChainOfThought(ProposeMutation, lm=lm)
+            if lm
+            else dspy.ChainOfThought(ProposeMutation)
+        )
         self._schema_str = schema
 
     def mutate(self, genome: G, archive_summary: str = "") -> G:
@@ -80,7 +85,7 @@ class DSPyMutator(Generic[G]):
                 parent_genome_json=genome.model_dump_json(),
                 genome_schema=self._schema_str,
                 archive_summary=archive_summary,
-                recent_history=json.dumps(self.history[-self.max_history:]),
+                recent_history=json.dumps(self.history[-self.max_history :]),
             )
             proposal = MutationProposal.model_validate_json(prediction.proposal)
         except (ValidationError, json.JSONDecodeError, AttributeError) as exc:
@@ -101,7 +106,7 @@ class DSPyMutator(Generic[G]):
         """Append one history entry. Used as MIPROv2 training signal."""
         self.history.append({"field": mutation_field, "delta": fitness_delta})
         if len(self.history) > self.max_history * 4:
-            self.history = self.history[-self.max_history:]
+            self.history = self.history[-self.max_history :]
 
     @staticmethod
     def _default_apply(genome: G, field: str, value: Any) -> G:

@@ -21,10 +21,10 @@ Lazy-imports dspy so module loads without it.
 
 from __future__ import annotations
 
-import json
 import logging
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -52,7 +52,7 @@ class TemplatePool(BaseModel):
         Path(path).write_text(self.model_dump_json(indent=2))
 
     @classmethod
-    def load_json(cls, path: str | Path) -> "TemplatePool":
+    def load_json(cls, path: str | Path) -> TemplatePool:
         return cls.model_validate_json(Path(path).read_text())
 
     def as_template_list(self) -> list[str]:
@@ -61,6 +61,7 @@ class TemplatePool(BaseModel):
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
+
 
 def benchmark_to_examples(benchmark: Any) -> list[Any]:
     """Convert a BenchmarkSpec to a list of dspy.Example (one per problem)."""
@@ -79,8 +80,9 @@ def make_grade_metric(benchmark: Any) -> Callable:
     -> float in [0, 1] using the benchmark's grade(response, gold) predicate.
     """
 
-    def metric(gold: Any, pred: Any, trace: Any = None,
-               pred_name: Any = None, pred_trace: Any = None) -> float:
+    def metric(
+        gold: Any, pred: Any, trace: Any = None, pred_name: Any = None, pred_trace: Any = None
+    ) -> float:
         # dspy.Prediction.answer is the conventional output field for our signatures
         response = str(getattr(pred, "answer", "") or "")
         return 1.0 if benchmark.grade(response, gold.gold) else 0.0
@@ -122,6 +124,7 @@ def _extract_evolved_prompt(optimized_module: Any, fallback: str) -> str:
 
 # ── The main entry point ─────────────────────────────────────────────────────
 
+
 def evolve_template_pool(
     benchmark: Any,
     seed_templates: list[str],
@@ -153,11 +156,16 @@ def evolve_template_pool(
 
     entries: list[TemplatePoolEntry] = []
     for seed_id, seed_template in enumerate(seed_templates):
-        logger.info("GEPA: evolving template %d / %d (budget=%d)…",
-                    seed_id + 1, len(seed_templates), max_metric_calls_per_run)
+        logger.info(
+            "GEPA: evolving template %d / %d (budget=%d)…",
+            seed_id + 1,
+            len(seed_templates),
+            max_metric_calls_per_run,
+        )
         student = make_template_module(seed_template)
         gepa = GEPA(
-            metric=metric, max_metric_calls=max_metric_calls_per_run,
+            metric=metric,
+            max_metric_calls=max_metric_calls_per_run,
             reflection_lm=reflection_lm,
         )
         try:
@@ -165,20 +173,28 @@ def evolve_template_pool(
                 optimized = gepa.compile(student, trainset=examples)
         except Exception as exc:
             logger.error("GEPA failed on seed %d: %s; keeping original", seed_id, exc)
-            entries.append(TemplatePoolEntry(
-                template=seed_template, seed_template_id=seed_id,
-                seed_template=seed_template, fitness=0.0,
-            ))
+            entries.append(
+                TemplatePoolEntry(
+                    template=seed_template,
+                    seed_template_id=seed_id,
+                    seed_template=seed_template,
+                    fitness=0.0,
+                )
+            )
             continue
 
         evolved = _extract_evolved_prompt(optimized, fallback=seed_template)
         # Quick post-eval to record fitness
         fitness = _evaluate_template(optimized, examples, metric, lm)
-        entries.append(TemplatePoolEntry(
-            template=evolved, seed_template_id=seed_id,
-            seed_template=seed_template, fitness=fitness,
-            metric_calls_used=max_metric_calls_per_run,
-        ))
+        entries.append(
+            TemplatePoolEntry(
+                template=evolved,
+                seed_template_id=seed_id,
+                seed_template=seed_template,
+                fitness=fitness,
+                metric_calls_used=max_metric_calls_per_run,
+            )
+        )
         logger.info("GEPA seed %d → fitness %.3f", seed_id, fitness)
 
     return TemplatePool(
@@ -188,8 +204,7 @@ def evolve_template_pool(
     )
 
 
-def _evaluate_template(module: Any, examples: list[Any],
-                       metric: Callable, lm: Any) -> float:
+def _evaluate_template(module: Any, examples: list[Any], metric: Callable, lm: Any) -> float:
     """Run the student on every example, compute mean metric."""
     import dspy
 
@@ -209,4 +224,5 @@ def _evaluate_template(module: Any, examples: list[Any],
 
 def _nullctx():
     from contextlib import nullcontext
+
     return nullcontext()

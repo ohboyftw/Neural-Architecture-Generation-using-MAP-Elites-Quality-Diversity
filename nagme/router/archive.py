@@ -143,11 +143,20 @@ class SparseArchiveGrid:
                 "INSERT INTO rollouts"
                 " (cell_key, config_json, judge_score, p50_latency_ms, cost_usd, created_at)"
                 " VALUES (?, ?, ?, ?, ?, ?)",
-                (cell, cfg_json, fitness.judge_score, fitness.p50_latency_ms, fitness.cost_usd, now),
+                (
+                    cell,
+                    cfg_json,
+                    fitness.judge_score,
+                    fitness.p50_latency_ms,
+                    fitness.cost_usd,
+                    now,
+                ),
             )
 
             current = self._get_elite_row(cell)
-            accept = current is None or self._should_replace(current_fitness=current[1], new=fitness)
+            accept = current is None or self._should_replace(
+                current_fitness=current[1], new=fitness
+            )
 
             if accept:
                 self._conn.execute(
@@ -160,7 +169,14 @@ class SparseArchiveGrid:
                     "   p50_latency_ms=excluded.p50_latency_ms,"
                     "   cost_usd=excluded.cost_usd,"
                     "   updated_at=excluded.updated_at",
-                    (cell, cfg_json, fitness.judge_score, fitness.p50_latency_ms, fitness.cost_usd, now),
+                    (
+                        cell,
+                        cfg_json,
+                        fitness.judge_score,
+                        fitness.p50_latency_ms,
+                        fitness.cost_usd,
+                        now,
+                    ),
                 )
             self._conn.commit()
 

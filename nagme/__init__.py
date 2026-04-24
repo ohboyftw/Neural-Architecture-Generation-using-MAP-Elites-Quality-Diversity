@@ -1,5 +1,6 @@
 """NAGME — MAP-Elites quality-diversity engine over neural architecture spaces."""
 
+from nagme.archive_bridge import grid_to_sparse, sparse_to_grid
 from nagme.core import (
     BehaviorFn,
     Evaluator,
@@ -11,7 +12,6 @@ from nagme.core import (
     Mutator,
     as_fitness_fn,
 )
-from nagme.archive_bridge import grid_to_sparse, sparse_to_grid
 from nagme.mapelites import Grid, Searcher
 from nagme.runners import ProcessPoolRunner, Runner, SerialRunner
 

@@ -10,10 +10,10 @@ requiring schema updates for every third-party integration.
 
 from __future__ import annotations
 
-import yaml
 from pathlib import Path
 from typing import Any, Literal
 
+import yaml
 from pydantic import BaseModel, Field
 
 
@@ -37,7 +37,7 @@ class RunConfig(BaseModel):
     resume_from: Path | None = None
 
     @classmethod
-    def from_yaml(cls, path: str | Path) -> "RunConfig":
+    def from_yaml(cls, path: str | Path) -> RunConfig:
         """Load and validate a RunConfig from a YAML file.
 
         Raises `pydantic.ValidationError` on schema violation; `FileNotFoundError`

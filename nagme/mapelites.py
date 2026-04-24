@@ -63,7 +63,7 @@ class Grid(Generic[G]):
         if len(behavior) != self.behavior_dims:
             raise ValueError(f"behavior dim {len(behavior)} != {self.behavior_dims}")
         idx = []
-        for b, (low, high) in zip(behavior, self.behavior_bounds):
+        for b, (low, high) in zip(behavior, self.behavior_bounds, strict=True):
             if not math.isfinite(b):
                 raise ValueError(f"non-finite behavior value: {b}")
             normalized = (b - low) / max(high - low, 1e-10)
@@ -86,8 +86,9 @@ class Grid(Generic[G]):
         self.total_evaluations += 1
         existing = self._cells.get(cell)
         if existing is None or fitness > existing.fitness:
-            self._cells[cell] = Elite(genome=genome, fitness=fitness,
-                                      behavior=behavior, metadata=metadata or {})
+            self._cells[cell] = Elite(
+                genome=genome, fitness=fitness, behavior=behavior, metadata=metadata or {}
+            )
             self.improvements += 1
             return True
         return False
@@ -106,17 +107,22 @@ class Grid(Generic[G]):
         return sorted(self._cells.values(), key=lambda e: e.fitness, reverse=True)[:k]
 
     def coverage(self) -> float:
-        return len(self._cells) / (self.resolution ** self.behavior_dims)
+        return len(self._cells) / (self.resolution**self.behavior_dims)
 
     def qd_score(self) -> float:
         return sum(e.fitness for e in self._cells.values())
 
     def stats(self) -> dict[str, Any]:
         if not self._cells:
-            return {"num_elites": 0, "coverage": 0.0, "qd_score": 0.0,
-                    "max_fitness": 0.0, "mean_fitness": 0.0,
-                    "total_evaluations": self.total_evaluations,
-                    "improvements": self.improvements}
+            return {
+                "num_elites": 0,
+                "coverage": 0.0,
+                "qd_score": 0.0,
+                "max_fitness": 0.0,
+                "mean_fitness": 0.0,
+                "total_evaluations": self.total_evaluations,
+                "improvements": self.improvements,
+            }
         fits = [e.fitness for e in self._cells.values()]
         return {
             "num_elites": len(self._cells),
@@ -137,7 +143,8 @@ class Grid(Generic[G]):
             "behavior_bounds": [list(b) for b in self.behavior_bounds],
             "genome_cls": (
                 f"{self.genome_cls.__module__}.{self.genome_cls.__qualname__}"
-                if self.genome_cls else None
+                if self.genome_cls
+                else None
             ),
             "elites": [
                 {
@@ -157,13 +164,19 @@ class Grid(Generic[G]):
         Path(path).write_text(json.dumps(data, indent=2))
 
     @classmethod
-    def load_json(cls, path: str | Path, genome_cls: type[G]) -> "Grid[G]":
+    def load_json(cls, path: str | Path, genome_cls: type[G]) -> Grid[G]:
         data = json.loads(Path(path).read_text())
         if data.get("version") != GRID_VERSION:
-            raise ValueError(f"grid format version mismatch: {data.get('version')} != {GRID_VERSION}")
+            raise ValueError(
+                f"grid format version mismatch: {data.get('version')} != {GRID_VERSION}"
+            )
         bounds = [tuple(b) for b in data["behavior_bounds"]]
-        grid = cls(behavior_dims=data["behavior_dims"], resolution=data["resolution"],
-                   behavior_bounds=bounds, genome_cls=genome_cls)
+        grid = cls(
+            behavior_dims=data["behavior_dims"],
+            resolution=data["resolution"],
+            behavior_bounds=bounds,
+            genome_cls=genome_cls,
+        )
         grid.total_evaluations = data["stats"]["total_evaluations"]
         grid.improvements = data["stats"]["improvements"]
         for elite in data["elites"]:
@@ -186,8 +199,8 @@ class Searcher(Generic[G]):
         mutator: Mutator[G],
         behavior_fn: BehaviorFn,
         fitness_fn: FitnessFn,
-        random_genome_fn: "Callable[[], G] | None" = None,  # noqa: F821
-        runner: "Any | None" = None,
+        random_genome_fn: Callable[[], G] | None = None,  # noqa: F821
+        runner: Any | None = None,
     ):
         self.grid = grid
         self.mutator = mutator
@@ -201,9 +214,10 @@ class Searcher(Generic[G]):
         accepted = 0
         for g in seeds:
             result = self._evaluate(g)
-            if result.is_valid():
-                if self.grid.add(g, result.score, self.behavior_fn(g), result.metadata):
-                    accepted += 1
+            if result.is_valid() and self.grid.add(
+                g, result.score, self.behavior_fn(g), result.metadata
+            ):
+                accepted += 1
         return {"seeded": len(seeds), "accepted": accepted, **self.grid.stats()}
 
     def step(self) -> dict[str, Any]:
@@ -219,8 +233,12 @@ class Searcher(Generic[G]):
             return {"improved": False, "error": result.error, "child_id": child.arch_id}
         behavior = self.behavior_fn(child)
         improved = self.grid.add(child, result.score, behavior, result.metadata)
-        return {"improved": improved, "score": result.score,
-                "behavior": behavior, "child_id": child.arch_id}
+        return {
+            "improved": improved,
+            "score": result.score,
+            "behavior": behavior,
+            "child_id": child.arch_id,
+        }
 
     def step_batch(self, n: int) -> list[dict[str, Any]]:
         """Batched iteration using self.runner. Falls back to n step() calls."""
@@ -239,18 +257,27 @@ class Searcher(Generic[G]):
         children = [self.mutator.mutate(p) for p in parents]
 
         from nagme.core import FunctionEvaluator
+
         evaluator = FunctionEvaluator(self.fitness_fn)
         results = self.runner.evaluate_batch(children, evaluator)
 
         outcomes: list[dict[str, Any]] = []
-        for child, result in zip(children, results):
+        for child, result in zip(children, results, strict=True):
             if not result.is_valid():
-                outcomes.append({"improved": False, "error": result.error, "child_id": child.arch_id})
+                outcomes.append(
+                    {"improved": False, "error": result.error, "child_id": child.arch_id}
+                )
                 continue
             behavior = self.behavior_fn(child)
             improved = self.grid.add(child, result.score, behavior, result.metadata)
-            outcomes.append({"improved": improved, "score": result.score,
-                             "behavior": behavior, "child_id": child.arch_id})
+            outcomes.append(
+                {
+                    "improved": improved,
+                    "score": result.score,
+                    "behavior": behavior,
+                    "child_id": child.arch_id,
+                }
+            )
         return outcomes
 
     def run(self, num_iterations: int, log_every: int = 10) -> dict[str, Any]:

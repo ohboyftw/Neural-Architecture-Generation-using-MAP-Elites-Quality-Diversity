@@ -7,8 +7,9 @@ a new genome means dict-lookup, not training.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable, Mapping
 from pathlib import Path
-from typing import Any, Callable, Mapping
+from typing import Any
 
 from nagme.core import FitnessResult
 
@@ -34,9 +35,7 @@ class CachedFitness:
 
     def setup(self) -> None:
         if not isinstance(self._cache, Mapping):
-            raise TypeError(
-                f"cache must be a mapping, got {type(self._cache).__name__}"
-            )
+            raise TypeError(f"cache must be a mapping, got {type(self._cache).__name__}")
 
     def evaluate(self, genome: Any) -> FitnessResult:
         key = self._key_fn(genome)
@@ -67,13 +66,12 @@ class CachedFitness:
         key_fn: Callable[[Any], str],
         score_key: str = "val_acc",
         metadata_keys: tuple[str, ...] = (),
-    ) -> "CachedFitness":
+    ) -> CachedFitness:
         """Load cache from a JSON file where top-level keys are cache keys."""
         data = json.loads(Path(path).read_text())
         if not isinstance(data, dict):
             raise ValueError(f"expected top-level dict in {path}, got {type(data)}")
-        return cls(cache=data, key_fn=key_fn, score_key=score_key,
-                   metadata_keys=metadata_keys)
+        return cls(cache=data, key_fn=key_fn, score_key=score_key, metadata_keys=metadata_keys)
 
     @classmethod
     def from_nb201(
@@ -82,7 +80,7 @@ class CachedFitness:
         dataset: str = "cifar10",
         metric: str = "test-accuracy",
         epoch: int = 200,
-    ) -> "CachedFitness":
+    ) -> CachedFitness:
         """Wrap a NATS-Bench-style API into a CachedFitness evaluator.
 
         The API must expose:

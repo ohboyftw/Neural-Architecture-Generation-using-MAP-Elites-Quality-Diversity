@@ -14,8 +14,8 @@ dense grid's max-fitness rule decides per-cell winners on the way back.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 from nagme.core import BehaviorFn, Genome
 from nagme.mapelites import Elite, Grid

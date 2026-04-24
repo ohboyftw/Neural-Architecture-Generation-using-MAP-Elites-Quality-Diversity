@@ -26,21 +26,16 @@ class ModalRunner:
             import modal  # noqa: F401
         except ImportError as exc:
             raise ImportError(
-                "ModalRunner requires the 'modal' package. "
-                "Install with: pip install 'nagme[modal]'"
+                "ModalRunner requires the 'modal' package. Install with: pip install 'nagme[modal]'"
             ) from exc
         self._modal_function = modal_function
         self._timeout_s = timeout_s
 
-    def evaluate_batch(
-        self, genomes: list, evaluator: Evaluator
-    ) -> list[FitnessResult]:
+    def evaluate_batch(self, genomes: list, evaluator: Evaluator) -> list[FitnessResult]:
         if not genomes:
             return []
         if self._modal_function is None:
-            raise RuntimeError(
-                "ModalRunner.evaluate_batch requires a configured modal_function"
-            )
+            raise RuntimeError("ModalRunner.evaluate_batch requires a configured modal_function")
 
         n = len(genomes)
         results: list[FitnessResult] = []

@@ -30,15 +30,11 @@ def _worker_evaluate(idx_and_genome):
     idx, genome = idx_and_genome
     ev = _WORKER_EVALUATOR
     if ev is None:
-        return idx, FitnessResult(
-            score=float("-inf"), error="worker evaluator not initialized"
-        )
+        return idx, FitnessResult(score=float("-inf"), error="worker evaluator not initialized")
     try:
         return idx, ev.evaluate(genome)
     except Exception as exc:
-        return idx, FitnessResult(
-            score=float("-inf"), error=f"evaluator raised: {exc!r}"
-        )
+        return idx, FitnessResult(score=float("-inf"), error=f"evaluator raised: {exc!r}")
 
 
 class ProcessPoolRunner:
@@ -53,9 +49,7 @@ class ProcessPoolRunner:
             raise ValueError(f"num_workers must be >= 1, got {num_workers}")
         self._num_workers = num_workers or (os.cpu_count() or 2)
 
-    def evaluate_batch(
-        self, genomes: list, evaluator: Evaluator
-    ) -> list[FitnessResult]:
+    def evaluate_batch(self, genomes: list, evaluator: Evaluator) -> list[FitnessResult]:
         if not genomes:
             return []
         n = len(genomes)
@@ -67,10 +61,7 @@ class ProcessPoolRunner:
                 initializer=_worker_init,
                 initargs=(evaluator,),
             ) as pool:
-                futures = {
-                    pool.submit(_worker_evaluate, (i, g)): i
-                    for i, g in enumerate(genomes)
-                }
+                futures = {pool.submit(_worker_evaluate, (i, g)): i for i, g in enumerate(genomes)}
                 for fut in futures:
                     i = futures[fut]
                     try:
@@ -97,7 +88,5 @@ class ProcessPoolRunner:
 
         for i in range(n):
             if results[i] is None:
-                results[i] = FitnessResult(
-                    score=float("-inf"), error="no result returned"
-                )
+                results[i] = FitnessResult(score=float("-inf"), error="no result returned")
         return results  # type: ignore[return-value]

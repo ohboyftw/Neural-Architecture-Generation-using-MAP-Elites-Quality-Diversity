@@ -41,11 +41,13 @@ def build_trainset(history_jsonl_path: str | Path) -> list[Any]:
             parent_genome_json=json.dumps(rec["parent_genome"]),
             archive_summary=rec.get("archive_summary", ""),
             recent_history=json.dumps(rec.get("recent_history", [])),
-            proposal=json.dumps({
-                "field_name": rec["mutation"]["field"],
-                "new_value": rec["mutation"]["value"],
-                "rationale": rec.get("rationale", ""),
-            }),
+            proposal=json.dumps(
+                {
+                    "field_name": rec["mutation"]["field"],
+                    "new_value": rec["mutation"]["value"],
+                    "rationale": rec.get("rationale", ""),
+                }
+            ),
         ).with_inputs("parent_genome_json", "archive_summary", "recent_history")
         examples.append(ex)
     logger.info("built %d training examples", len(examples))
@@ -87,8 +89,11 @@ def compile_mutator(trainset: list[Any], num_candidates: int = 10) -> Any:
 
 if __name__ == "__main__":  # pragma: no cover
     import sys
+
     if len(sys.argv) < 3:
-        print("usage: python -m nagme.integrations.dspy_mutator_compile <history.jsonl> <output.json>")
+        print(
+            "usage: python -m nagme.integrations.dspy_mutator_compile <history.jsonl> <output.json>"
+        )
         sys.exit(1)
     trainset = build_trainset(sys.argv[1])
     compiled = compile_mutator(trainset)

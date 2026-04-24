@@ -49,11 +49,13 @@ class LockedDims(BaseModel):
     max_seq_len: int = Field(default=512, gt=0)
 
     @model_validator(mode="after")
-    def _heads_divide_dim(self) -> "LockedDims":
+    def _heads_divide_dim(self) -> LockedDims:
         if self.dim % self.n_heads != 0:
             raise ValueError(f"dim {self.dim} must be divisible by n_heads {self.n_heads}")
         if self.n_heads % self.n_kv_heads != 0:
-            raise ValueError(f"n_heads {self.n_heads} must be divisible by n_kv_heads {self.n_kv_heads}")
+            raise ValueError(
+                f"n_heads {self.n_heads} must be divisible by n_kv_heads {self.n_kv_heads}"
+            )
         return self
 
 
@@ -75,7 +77,7 @@ class MythosGenome(BaseModel):
     locked: LockedDims = Field(default_factory=LockedDims)
 
     @model_validator(mode="after")
-    def _experts_per_tok_le_total(self) -> "MythosGenome":
+    def _experts_per_tok_le_total(self) -> MythosGenome:
         if self.n_experts_per_tok > self.n_experts:
             raise ValueError(
                 f"n_experts_per_tok {self.n_experts_per_tok} > n_experts {self.n_experts}"
@@ -83,12 +85,18 @@ class MythosGenome(BaseModel):
         return self
 
     @classmethod
-    def default(cls, locked: LockedDims | None = None) -> "MythosGenome":
+    def default(cls, locked: LockedDims | None = None) -> MythosGenome:
         """Small default for CPU-friendly demos."""
         return cls(
-            prelude_layers=2, coda_layers=2, max_loop_iters=4,
-            n_experts=8, n_experts_per_tok=2, expert_dim=256,
-            lora_rank=8, n_shared_experts=1, attn_type="gqa",
+            prelude_layers=2,
+            coda_layers=2,
+            max_loop_iters=4,
+            n_experts=8,
+            n_experts_per_tok=2,
+            expert_dim=256,
+            lora_rank=8,
+            n_shared_experts=1,
+            attn_type="gqa",
             locked=locked or LockedDims(),
         )
 
@@ -101,10 +109,10 @@ class MythosGenome(BaseModel):
         return self.model_dump(mode="json")
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "MythosGenome":
+    def from_dict(cls, d: dict[str, Any]) -> MythosGenome:
         return cls.model_validate(d)
 
-    def to_config(self) -> "_MythosConfig":
+    def to_config(self) -> _MythosConfig:
         """B6: produce a MythosConfig OpenMythos can instantiate."""
         from open_mythos.main import MythosConfig
 
@@ -126,7 +134,7 @@ class MythosGenome(BaseModel):
         )
 
     @classmethod
-    def from_config(cls, cfg: "_MythosConfig") -> "MythosGenome":
+    def from_config(cls, cfg: _MythosConfig) -> MythosGenome:
         return cls(
             prelude_layers=cfg.prelude_layers,
             coda_layers=cfg.coda_layers,
@@ -138,8 +146,10 @@ class MythosGenome(BaseModel):
             n_shared_experts=cfg.n_shared_experts,
             attn_type=cfg.attn_type,
             locked=LockedDims(
-                vocab_size=cfg.vocab_size, dim=cfg.dim,
-                n_heads=cfg.n_heads, n_kv_heads=cfg.n_kv_heads,
+                vocab_size=cfg.vocab_size,
+                dim=cfg.dim,
+                n_heads=cfg.n_heads,
+                n_kv_heads=cfg.n_kv_heads,
                 max_seq_len=cfg.max_seq_len,
             ),
         )
@@ -193,6 +203,7 @@ class MythosMutator:
 
 # ── Behavior functions ───────────────────────────────────────────────────────
 
+
 def mythos_behavior_fast(genome: MythosGenome) -> tuple[float, float, float, float]:
     """4-D config-only descriptor. No model instantiation. Fast."""
     cfg = genome
@@ -215,7 +226,6 @@ def mythos_behavior_full(genome: MythosGenome) -> tuple[float, float, float, flo
 def _spectral_radius(genome: MythosGenome) -> float:
     """Read ρ(A) from LTIInjection.get_A(). Diagonal A → ρ = max|diag|."""
     import torch
-
     from open_mythos.main import OpenMythos
 
     cfg = genome.to_config()
@@ -229,9 +239,10 @@ def _spectral_radius(genome: MythosGenome) -> float:
 
 # ── Zero-shot fitness (placeholder for real training-based fitness) ──────────
 
-def zero_shot_mythos_fitness(genome: MythosGenome,
-                             num_probes: int = 4,
-                             seq_len: int = 64) -> FitnessResult:
+
+def zero_shot_mythos_fitness(
+    genome: MythosGenome, num_probes: int = 4, seq_len: int = 64
+) -> FitnessResult:
     """Zen-Score-style proxy: log-variance of model output on random tokens.
 
     This is a placeholder so the demo runs without training. For real research,
@@ -241,8 +252,7 @@ def zero_shot_mythos_fitness(genome: MythosGenome,
         import torch
         from open_mythos.main import OpenMythos
     except ImportError as exc:
-        return FitnessResult(score=float("-inf"),
-                             error=f"open_mythos not installed: {exc}")
+        return FitnessResult(score=float("-inf"), error=f"open_mythos not installed: {exc}")
 
     try:
         cfg = genome.to_config()
@@ -260,16 +270,19 @@ def zero_shot_mythos_fitness(genome: MythosGenome,
         score = mean_log_var - 0.1 * math.log(param_count + 1)
         return FitnessResult(
             score=score,
-            metadata={"log_var": mean_log_var, "param_count": param_count,
-                      "arch_id": genome.arch_id},
+            metadata={
+                "log_var": mean_log_var,
+                "param_count": param_count,
+                "arch_id": genome.arch_id,
+            },
         )
     except Exception as exc:
-        return FitnessResult(score=float("-inf"),
-                             error=f"fitness eval crashed: {exc!r}")
+        return FitnessResult(score=float("-inf"), error=f"fitness eval crashed: {exc!r}")
 
 
-def random_mythos_genome(rng: random.Random | None = None,
-                         locked: LockedDims | None = None) -> MythosGenome:
+def random_mythos_genome(
+    rng: random.Random | None = None, locked: LockedDims | None = None
+) -> MythosGenome:
     """Sample a random valid genome (used by Searcher when grid is empty)."""
     rng = rng or random.Random()
     n_experts = rng.choice([4, 8, 16, 32, 64])

@@ -29,9 +29,9 @@ CODING_BASE_CN = "https://coding.dashscope.aliyuncs.com/v1"  # untested; mirror 
 # Models available on the Coding Plan (per Alibaba Cloud console, 2026-04-19).
 # LiteLLM routes these via the openai/ provider since the endpoint is OpenAI-compatible.
 # --- Qwen (first-party) ---
-MODEL_QWEN_3_6_PLUS = "openai/qwen3.6-plus"          # general orchestrator, deep-thinking + vision
-MODEL_QWEN_3_5_PLUS = "openai/qwen3.5-plus"          # prior gen, deep-thinking + vision
-MODEL_QWEN_3_MAX = "openai/qwen3-max-2026-01-23"     # top tier, no vision
+MODEL_QWEN_3_6_PLUS = "openai/qwen3.6-plus"  # general orchestrator, deep-thinking + vision
+MODEL_QWEN_3_5_PLUS = "openai/qwen3.5-plus"  # prior gen, deep-thinking + vision
+MODEL_QWEN_3_MAX = "openai/qwen3-max-2026-01-23"  # top tier, no vision
 MODEL_QWEN_3_CODER_PLUS = "openai/qwen3-coder-plus"  # primary coder
 MODEL_QWEN_3_CODER_NEXT = "openai/qwen3-coder-next"  # lighter coder, faster inner loop
 # --- Third-party on same plan (handy for council / cross-model verification) ---
@@ -62,10 +62,12 @@ class LMBundle:
         dspy.ReAct, etc.) and the grader can parse the adapter's output.
         """
         import dspy
+
         kwargs: dict[str, Any] = {"lm": self.main}
         if self.use_qwen_adapter:
             try:
                 from dspy_qwen_adapter import QwenAdapter
+
                 kwargs["adapter"] = QwenAdapter()
                 logger.info("dspy adapter: QwenAdapter (Qwen-native message formatting)")
             except ImportError:
@@ -105,18 +107,23 @@ def configure_qwen(
 
     key = api_key or os.environ.get("QWEN_API_KEY")
     if not key:
-        raise RuntimeError(
-            "QWEN_API_KEY not set; in PowerShell: $env:QWEN_API_KEY = '...'"
-        )
+        raise RuntimeError("QWEN_API_KEY not set; in PowerShell: $env:QWEN_API_KEY = '...'")
 
     kwargs = {
-        "api_key": key, "api_base": api_base,
-        "max_tokens": max_tokens, "temperature": temperature, "cache": True,
+        "api_key": key,
+        "api_base": api_base,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "cache": True,
     }
     main_lm = dspy.LM(main_model, **kwargs)
     sub_lm = dspy.LM(sub_model, **kwargs) if sub_model else None
-    logger.info("configured Coding-Plan LMs: main=%s sub=%s base=%s",
-                main_model, sub_model or "(same as main)", api_base)
+    logger.info(
+        "configured Coding-Plan LMs: main=%s sub=%s base=%s",
+        main_model,
+        sub_model or "(same as main)",
+        api_base,
+    )
     return LMBundle(main=main_lm, sub=sub_lm)
 
 
@@ -143,5 +150,6 @@ def configure_for_rlm() -> LMBundle:
 
 def configure_for_mutation() -> LMBundle:
     """Preset for online LM-guided mutation. qwen3-coder-next — fast coder for the inner loop."""
-    return configure_qwen(main_model=MODEL_QWEN_3_CODER_NEXT, sub_model=None,
-                          temperature=0.9, max_tokens=1024)
+    return configure_qwen(
+        main_model=MODEL_QWEN_3_CODER_NEXT, sub_model=None, temperature=0.9, max_tokens=1024
+    )

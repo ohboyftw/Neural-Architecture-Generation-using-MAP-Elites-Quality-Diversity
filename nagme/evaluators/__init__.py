@@ -6,6 +6,7 @@ from nagme.evaluators.synthetic import SyntheticFitness
 # SpectralProxyFitness lazy-imports torch; attempt it but don't break on miss.
 try:
     from nagme.evaluators.spectral_proxy import SpectralProxyFitness
+
     _HAS_SPECTRAL = True
 except ImportError:
     _HAS_SPECTRAL = False

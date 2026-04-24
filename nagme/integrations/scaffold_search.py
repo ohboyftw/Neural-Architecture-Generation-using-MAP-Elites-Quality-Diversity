@@ -22,39 +22,51 @@ import hashlib
 import json
 import random
 import re
+from collections.abc import Callable
 from functools import lru_cache
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from nagme.core import FitnessResult
 
-
 # ── Prompt templates (system instructions prefixed to the question) ──────────
 
 SCAFFOLD_PROMPT_TEMPLATES: list[str] = [
     # 0 — Socratic
-    ("You are a careful reasoner. Before answering, challenge each assumption. "
-     "Then answer step by step. End your response with exactly: solution = <answer>"),
+    (
+        "You are a careful reasoner. Before answering, challenge each assumption. "
+        "Then answer step by step. End your response with exactly: solution = <answer>"
+    ),
     # 1 — Tree-of-Thoughts
-    ("You are a systematic solver. Generate three candidate approaches, evaluate "
-     "each, prune the weakest, expand the best into a full solution. "
-     "End your response with exactly: solution = <answer>"),
+    (
+        "You are a systematic solver. Generate three candidate approaches, evaluate "
+        "each, prune the weakest, expand the best into a full solution. "
+        "End your response with exactly: solution = <answer>"
+    ),
     # 2 — ReAct-lite
-    ("You are an agent that interleaves Thought and Action. For each step write: "
-     "Thought: <reasoning>. Action: <calculation>. Observation: <result>. Repeat "
-     "until done. End your response with exactly: solution = <answer>"),
+    (
+        "You are an agent that interleaves Thought and Action. For each step write: "
+        "Thought: <reasoning>. Action: <calculation>. Observation: <result>. Repeat "
+        "until done. End your response with exactly: solution = <answer>"
+    ),
     # 3 — Plain CoT
-    ("You are a helpful assistant. Think step by step. Show your work clearly. "
-     "End your response with exactly: solution = <answer>"),
+    (
+        "You are a helpful assistant. Think step by step. Show your work clearly. "
+        "End your response with exactly: solution = <answer>"
+    ),
     # 4 — Verify-then-answer
-    ("You are a rigorous solver. Solve the problem, then independently verify by "
-     "re-deriving from scratch. If they disagree, report both. "
-     "End your response with exactly: solution = <answer>"),
+    (
+        "You are a rigorous solver. Solve the problem, then independently verify by "
+        "re-deriving from scratch. If they disagree, report both. "
+        "End your response with exactly: solution = <answer>"
+    ),
     # 5 — REPL-baseline (the published-scaffold style, prompt-only)
-    ("You will be given a problem. Sketch the Python program that solves it, then "
-     "execute it mentally and report the result. "
-     "End your response with exactly: solution = <answer>"),
+    (
+        "You will be given a problem. Sketch the Python program that solves it, then "
+        "execute it mentally and report the result. "
+        "End your response with exactly: solution = <answer>"
+    ),
 ]
 
 
@@ -66,7 +78,11 @@ SubLM = Literal["qwen3-coder-next", "qwen3-coder-plus", "glm-5", "kimi-k2.5"]
 # Map of scaffold types to typical LLM-call cost per problem (used to compute
 # both behavior coordinates and to bound expected experiment cost).
 SCAFFOLD_COST: dict[ScaffoldType, int] = {
-    "direct": 1, "cot": 1, "cot_verify": 2, "cot_reflect": 3, "decompose": 3,
+    "direct": 1,
+    "cot": 1,
+    "cot_verify": 2,
+    "cot_reflect": 3,
+    "decompose": 3,
 }
 _SCAFFOLD_TYPES: list[ScaffoldType] = list(SCAFFOLD_COST.keys())
 _SUB_LMS: list[SubLM] = ["qwen3-coder-next", "qwen3-coder-plus", "glm-5", "kimi-k2.5"]
@@ -91,11 +107,12 @@ class ScaffoldGenome(BaseModel):
         return self.model_dump()
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "ScaffoldGenome":
+    def from_dict(cls, d: dict[str, Any]) -> ScaffoldGenome:
         return cls.model_validate(d)
 
 
 # ── Mutator ──────────────────────────────────────────────────────────────────
+
 
 class ScaffoldMutator:
     """One-field mutation per call. Up to 5 retries on validation failure."""
@@ -132,6 +149,7 @@ class ScaffoldMutator:
 
 # ── Benchmark interface (unchanged from v1) ──────────────────────────────────
 
+
 class BenchmarkSpec(BaseModel):
     """Lightweight benchmark wrapper. `grade` is a callable so it can dispatch
     to anything (string match, official verifier, LLM judge)."""
@@ -151,11 +169,13 @@ class BenchmarkSpec(BaseModel):
 _LM_CACHE: dict[tuple[str, float], Any] = {}
 
 
-def _get_lm(model_id: str, temperature: float, api_base: str | None = None,
-            api_key: str | None = None) -> Any:
+def _get_lm(
+    model_id: str, temperature: float, api_base: str | None = None, api_key: str | None = None
+) -> Any:
     import os
 
     import dspy
+
     key = (f"openai/{model_id}", round(temperature, 2))
     if key not in _LM_CACHE:
         _LM_CACHE[key] = dspy.LM(
@@ -185,29 +205,37 @@ def make_scaffold(genome: ScaffoldGenome, lm: Any = None) -> Callable[[str], str
         return f"{sys_prompt}\n\nProblem:\n{question}"
 
     if genome.scaffold_type == "direct":
+
         class S(dspy.Signature):
             """Answer the problem directly."""
+
             problem: str = dspy.InputField()
             answer: str = dspy.OutputField()
+
         predictor = dspy.Predict(S)
 
         def call(q: str) -> str:
             with dspy.context(lm=sub_lm):
                 r = predictor(problem=_wrap(q))
             return str(r.answer)
+
         return call
 
     if genome.scaffold_type == "cot":
+
         class S(dspy.Signature):
             """Reason step by step, then answer."""
+
             problem: str = dspy.InputField()
             answer: str = dspy.OutputField()
+
         predictor = dspy.ChainOfThought(S)
 
         def call(q: str) -> str:
             with dspy.context(lm=sub_lm):
                 r = predictor(problem=_wrap(q))
             return f"{getattr(r, 'reasoning', '')}\n{r.answer}"
+
         return call
 
     if genome.scaffold_type == "cot_verify":
@@ -227,11 +255,13 @@ def _make_cot_verify(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str],
 
     class Solve(dspy.Signature):
         """Reason step by step, then answer."""
+
         problem: str = dspy.InputField()
         answer: str = dspy.OutputField()
 
     class Verify(dspy.Signature):
         """Independently verify the proposed answer. Output the corrected answer."""
+
         problem: str = dspy.InputField()
         candidate: str = dspy.InputField()
         answer: str = dspy.OutputField()
@@ -245,6 +275,7 @@ def _make_cot_verify(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str],
             s = solve(problem=wrapped)
             v = verify(problem=wrapped, candidate=str(s.answer))
         return f"{getattr(s, 'reasoning', '')}\n{getattr(v, 'reasoning', '')}\n{v.answer}"
+
     return call
 
 
@@ -253,11 +284,13 @@ def _make_cot_reflect(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str]
 
     class Solve(dspy.Signature):
         """Reason step by step, then answer."""
+
         problem: str = dspy.InputField()
         answer: str = dspy.OutputField()
 
     class Critique(dspy.Signature):
         """Critique the candidate answer. If wrong, propose what's wrong."""
+
         problem: str = dspy.InputField()
         candidate: str = dspy.InputField()
         critique: str = dspy.OutputField()
@@ -265,6 +298,7 @@ def _make_cot_reflect(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str]
 
     class Revise(dspy.Signature):
         """Given the critique, produce a revised answer."""
+
         problem: str = dspy.InputField()
         candidate: str = dspy.InputField()
         critique: str = dspy.InputField()
@@ -283,6 +317,7 @@ def _make_cot_reflect(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str]
                 return f"{getattr(s, 'reasoning', '')}\n{s.answer}"
             r = revise(problem=wrapped, candidate=str(s.answer), critique=str(c.critique))
         return f"{getattr(s, 'reasoning', '')}\n{c.critique}\n{getattr(r, 'reasoning', '')}\n{r.answer}"
+
     return call
 
 
@@ -291,11 +326,13 @@ def _make_decompose(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str], 
 
     class Decompose(dspy.Signature):
         """Break the problem into 2-4 simpler sub-problems. Comma-separated."""
+
         problem: str = dspy.InputField()
         subproblems: str = dspy.OutputField()
 
     class Combine(dspy.Signature):
         """Use the sub-problem answers to produce the final answer."""
+
         problem: str = dspy.InputField()
         subproblem_answers: str = dspy.InputField()
         answer: str = dspy.OutputField()
@@ -312,10 +349,12 @@ def _make_decompose(sub_lm: Any, wrap: Callable[[str], str]) -> Callable[[str], 
             # context for the combine step.
             r = combine(problem=wrapped, subproblem_answers=str(d.subproblems))
         return f"sub: {d.subproblems}\n{getattr(r, 'reasoning', '')}\n{r.answer}"
+
     return call
 
 
 # ── Fitness ──────────────────────────────────────────────────────────────────
+
 
 def benchmark_fitness(
     benchmark: BenchmarkSpec,
@@ -352,10 +391,14 @@ def benchmark_fitness(
             solve_rate = correct / max(len(problems), 1)
             return FitnessResult(
                 score=solve_rate,
-                metadata={"solve_rate": solve_rate, "n_problems": len(problems),
-                          "arch_id": genome.arch_id, "benchmark": benchmark.name,
-                          "scaffold_type": genome.scaffold_type,
-                          "expected_calls": SCAFFOLD_COST[genome.scaffold_type] * len(problems)},
+                metadata={
+                    "solve_rate": solve_rate,
+                    "n_problems": len(problems),
+                    "arch_id": genome.arch_id,
+                    "benchmark": benchmark.name,
+                    "scaffold_type": genome.scaffold_type,
+                    "expected_calls": SCAFFOLD_COST[genome.scaffold_type] * len(problems),
+                },
             )
         except Exception as exc:
             return FitnessResult(score=float("-inf"), error=f"fitness crashed: {exc!r}")
@@ -364,6 +407,7 @@ def benchmark_fitness(
 
 
 # ── Behavior ─────────────────────────────────────────────────────────────────
+
 
 def scaffold_behavior_simple(genome: ScaffoldGenome) -> tuple[float, float, float, float]:
     """4-D config descriptor; no LM call.
@@ -382,6 +426,7 @@ def scaffold_behavior_simple(genome: ScaffoldGenome) -> tuple[float, float, floa
 
 
 # ── Random sampler ──────────────────────────────────────────────────────────
+
 
 def random_scaffold_genome(rng: random.Random | None = None) -> ScaffoldGenome:
     rng = rng or random.Random()
@@ -410,19 +455,37 @@ def _demo_grade(response: str, gold: Any) -> bool:
 def make_demo_benchmark() -> BenchmarkSpec:
     """7 in-process problems matching LongCoT-Mini grading format."""
     problems = [
-        {"id": "math1", "category": "math", "gold": "150",
-         "question": "Start with 100. Subtract 37. Multiply the result by 2. Add 14. Final number?"},
-        {"id": "math2", "category": "math", "gold": "42",
-         "question": "What is the sum of all even integers from 2 to 12 inclusive?"},
-        {"id": "math3", "category": "math", "gold": "120",
-         "question": "5 factorial = ?"},
-        {"id": "math4", "category": "math", "gold": "7",
-         "question": "If 3x + 4 = 25, what is x?"},
-        {"id": "logic1", "category": "logic", "gold": "Tuesday",
-         "question": "If today is Sunday, what day is it 9 days from now?"},
-        {"id": "logic2", "category": "logic", "gold": "Charlie",
-         "question": "Alice is older than Bob. Bob is older than Charlie. Who is youngest?"},
-        {"id": "chess1", "category": "chess", "gold": "e4",
-         "question": "Most common opening move for white in chess (algebraic notation)?"},
+        {
+            "id": "math1",
+            "category": "math",
+            "gold": "150",
+            "question": "Start with 100. Subtract 37. Multiply the result by 2. Add 14. Final number?",
+        },
+        {
+            "id": "math2",
+            "category": "math",
+            "gold": "42",
+            "question": "What is the sum of all even integers from 2 to 12 inclusive?",
+        },
+        {"id": "math3", "category": "math", "gold": "120", "question": "5 factorial = ?"},
+        {"id": "math4", "category": "math", "gold": "7", "question": "If 3x + 4 = 25, what is x?"},
+        {
+            "id": "logic1",
+            "category": "logic",
+            "gold": "Tuesday",
+            "question": "If today is Sunday, what day is it 9 days from now?",
+        },
+        {
+            "id": "logic2",
+            "category": "logic",
+            "gold": "Charlie",
+            "question": "Alice is older than Bob. Bob is older than Charlie. Who is youngest?",
+        },
+        {
+            "id": "chess1",
+            "category": "chess",
+            "gold": "e4",
+            "question": "Most common opening move for white in chess (algebraic notation)?",
+        },
     ]
     return BenchmarkSpec(name="longcot_demo", problems=problems, grade=_demo_grade)

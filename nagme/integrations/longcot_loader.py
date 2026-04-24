@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 # Module-level cache of question objects keyed by question_id, so the
 # BenchmarkSpec.grade closure can dispatch back into longcot.verify
 # without us having to embed the Question into the dict.
-_QUESTION_CACHE: dict[str, "Any"] = {}
+_QUESTION_CACHE: dict[str, Any] = {}
 
 
 def _grade(response: str, gold: Any) -> bool:
@@ -49,7 +49,7 @@ def load_longcot_mini(
     domain: str | None = None,
     difficulty: str = "easy",
     seed: int | None = None,
-) -> "Any":
+) -> Any:
     """Load LongCoT problems and wrap as a BenchmarkSpec scoring with the
     official verifier.
 
@@ -80,6 +80,7 @@ def load_longcot_mini(
 
     if seed is not None:
         import random as _r
+
         rng = _r.Random(seed)
         rng.shuffle(questions)
     if num_problems is not None:
@@ -88,21 +89,26 @@ def load_longcot_mini(
     problems: list[dict[str, Any]] = []
     for q in questions:
         _QUESTION_CACHE[q.question_id] = q
-        problems.append({
-            "id": q.question_id,
-            "question": q.prompt,
-            "category": q.domain,
-            "gold": q.question_id,  # we look up the Question via cache for verification
-            "difficulty": q.difficulty,
-        })
+        problems.append(
+            {
+                "id": q.question_id,
+                "question": q.prompt,
+                "category": q.domain,
+                "gold": q.question_id,  # we look up the Question via cache for verification
+                "difficulty": q.difficulty,
+            }
+        )
 
-    logger.info("loaded LongCoT %s: %d problems (domain=%s)",
-                difficulty, len(problems), domain or "all")
-    return BenchmarkSpec(name=f"longcot-{difficulty}[{domain or 'all'}]",
-                         problems=problems, grade=_grade)
+    logger.info(
+        "loaded LongCoT %s: %d problems (domain=%s)", difficulty, len(problems), domain or "all"
+    )
+    return BenchmarkSpec(
+        name=f"longcot-{difficulty}[{domain or 'all'}]", problems=problems, grade=_grade
+    )
 
 
-def category_summary(bench: "Any") -> dict[str, int]:
+def category_summary(bench: Any) -> dict[str, int]:
     """Count problems per category — useful for archive diversity analysis."""
     from collections import Counter
+
     return dict(Counter(p["category"] for p in bench.problems))

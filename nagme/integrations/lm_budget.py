@@ -17,7 +17,8 @@ from __future__ import annotations
 
 import logging
 import threading
-from typing import Any, Callable, TypeVar
+from collections.abc import Callable
+from typing import Any, TypeVar
 
 logger = logging.getLogger(__name__)
 
@@ -65,7 +66,9 @@ def with_timeout(fn: Callable[..., T], seconds: float, *args: Any, **kwargs: Any
     t.start()
     t.join(timeout=seconds)
     if t.is_alive():
-        raise TimeoutError(f"{fn.__name__ if hasattr(fn, '__name__') else 'callable'} exceeded {seconds}s")
+        raise TimeoutError(
+            f"{fn.__name__ if hasattr(fn, '__name__') else 'callable'} exceeded {seconds}s"
+        )
     if error[0] is not None:
         raise error[0]
     return result[0]  # type: ignore[return-value]

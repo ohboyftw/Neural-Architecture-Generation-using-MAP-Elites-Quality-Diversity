@@ -7,12 +7,14 @@ exit 130. Pydantic validation errors → exit 1. Other runtime errors → exit 2
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import random
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import click
 import yaml
@@ -28,6 +30,7 @@ logger = logging.getLogger(__name__)
 
 # ── Factories ──────────────────────────────────────────────────────────────
 
+
 def _build_search_space(name: str, _args: dict[str, Any] | None = None):
     """Returns (genome_cls, mutator, behavior_fn, random_genome_fn)."""
     if name == "scaffold":
@@ -37,6 +40,7 @@ def _build_search_space(name: str, _args: dict[str, Any] | None = None):
             random_scaffold_genome,
             scaffold_behavior_simple,
         )
+
         rng = random.Random(0)
         return (
             ScaffoldGenome,
@@ -51,6 +55,7 @@ def _build_search_space(name: str, _args: dict[str, Any] | None = None):
             legacy_behavior_fn,
             random_legacy_genome,
         )
+
         return (
             get_arch_spec_class(),
             LegacyMutator(),
@@ -63,12 +68,15 @@ def _build_search_space(name: str, _args: dict[str, Any] | None = None):
 def _build_evaluator(name: str, args: dict[str, Any]):
     if name == "synthetic":
         from nagme.evaluators import SyntheticFitness
+
         return SyntheticFitness(**args)
     if name == "cached":
         from nagme.evaluators import CachedFitness
+
         return CachedFitness(**args)
     if name == "spectral_proxy":
         from nagme.evaluators import SpectralProxyFitness
+
         if SpectralProxyFitness is None:
             raise click.ClickException("spectral_proxy unavailable: torch not installed")
         return SpectralProxyFitness(**args)
@@ -82,11 +90,13 @@ def _build_runner(name: str, args: dict[str, Any]) -> Runner:
         return ProcessPoolRunner(**args)
     if name == "modal":
         from nagme.runners import ModalRunner
+
         return ModalRunner(**args)
     raise click.ClickException(f"unknown runner: {name!r}")
 
 
 # ── Helpers ────────────────────────────────────────────────────────────────
+
 
 def _load_config(path: Path) -> RunConfig:
     raw = yaml.safe_load(path.read_text())
@@ -102,10 +112,12 @@ def _save_grid(grid: Grid, output_dir: Path) -> Path:
 
 def _make_fitness_fn(evaluator) -> Callable[[Any], FitnessResult]:
     from nagme.core import as_fitness_fn
+
     return as_fitness_fn(evaluator)
 
 
 # ── CLI ────────────────────────────────────────────────────────────────────
+
 
 @click.group()
 def main() -> None:
@@ -113,7 +125,9 @@ def main() -> None:
 
 
 @main.command("run")
-@click.option("--config", "config_path", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option(
+    "--config", "config_path", type=click.Path(exists=True, path_type=Path), required=True
+)
 @click.option("--resume", "resume_path", type=click.Path(exists=True, path_type=Path), default=None)
 def run_cmd(config_path: Path, resume_path: Path | None) -> None:
     try:
@@ -122,9 +136,7 @@ def run_cmd(config_path: Path, resume_path: Path | None) -> None:
         click.echo(str(exc), err=True)
         sys.exit(1)
 
-    genome_cls, mutator, behavior_fn, random_fn = _build_search_space(
-        cfg.search_space, None
-    )
+    genome_cls, mutator, behavior_fn, random_fn = _build_search_space(cfg.search_space, None)
     evaluator = _build_evaluator(cfg.evaluator, cfg.evaluator_args)
     runner = _build_runner(cfg.runner, cfg.runner_args)
 
@@ -173,32 +185,28 @@ def run_cmd(config_path: Path, resume_path: Path | None) -> None:
     except KeyboardInterrupt:
         _save_grid(grid, output_dir)
         click.echo("interrupted — checkpoint saved", err=True)
-        try:
+        with contextlib.suppress(Exception):
             evaluator.teardown()
-        except Exception:
-            pass
         sys.exit(130)
     except Exception as exc:
         click.echo(f"run failed: {exc!r}", err=True)
         _save_grid(grid, output_dir)
-        try:
+        with contextlib.suppress(Exception):
             evaluator.teardown()
-        except Exception:
-            pass
         sys.exit(2)
 
     _save_grid(grid, output_dir)
-    try:
+    with contextlib.suppress(Exception):
         evaluator.teardown()
-    except Exception:
-        pass
 
     stats = grid.stats()
     click.echo(json.dumps(stats, indent=2))
 
 
 @main.command("eval")
-@click.option("--genome", "genome_path", type=click.Path(exists=True, path_type=Path), required=True)
+@click.option(
+    "--genome", "genome_path", type=click.Path(exists=True, path_type=Path), required=True
+)
 @click.option("--evaluator", "evaluator_name", type=str, default="synthetic")
 @click.option("--search-space", "search_space", type=str, default="scaffold")
 @click.option("--cache", "cache_path", type=click.Path(path_type=Path), default=None)
@@ -219,10 +227,8 @@ def eval_cmd(
         evaluator.setup()
         result = evaluator.evaluate(genome)
     finally:
-        try:
+        with contextlib.suppress(Exception):
             evaluator.teardown()
-        except Exception:
-            pass
 
     click.echo(result.model_dump_json(indent=2))
 

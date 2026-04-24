@@ -24,19 +24,23 @@ import hashlib
 import json
 import math
 import random
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
 
 from nagme.core import FitnessResult
-
 
 # ── Search space ─────────────────────────────────────────────────────────────
 
 NB201Op = Literal["none", "skip_connect", "nor_conv_1x1", "nor_conv_3x3", "avg_pool_3x3"]
 OP_NAMES: tuple[NB201Op, ...] = (
-    "none", "skip_connect", "nor_conv_1x1", "nor_conv_3x3", "avg_pool_3x3",
+    "none",
+    "skip_connect",
+    "nor_conv_1x1",
+    "nor_conv_3x3",
+    "avg_pool_3x3",
 )
 N_EDGES = 6  # cells have 6 edges in NAS-Bench-201's fixed DAG
 
@@ -51,8 +55,11 @@ _EDGE_PAIRS: tuple[tuple[int, int], ...] = ((0, 1), (0, 2), (1, 2), (0, 3), (1, 
 # Param/FLOP weights per op, for the synthetic fitness surrogate. Kept on the
 # scale of "matches typical NB201 CIFAR-10 test-acc relative ordering."
 _OP_PARAM_COST: dict[NB201Op, float] = {
-    "none": 0.0, "skip_connect": 0.0, "nor_conv_1x1": 1.0,
-    "nor_conv_3x3": 9.0, "avg_pool_3x3": 0.0,
+    "none": 0.0,
+    "skip_connect": 0.0,
+    "nor_conv_1x1": 1.0,
+    "nor_conv_3x3": 9.0,
+    "avg_pool_3x3": 0.0,
 }
 
 
@@ -77,11 +84,12 @@ class NB201Genome(BaseModel):
         return self.model_dump()
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "NB201Genome":
+    def from_dict(cls, d: dict[str, Any]) -> NB201Genome:
         return cls.model_validate(d)
 
 
 # ── Mutator ──────────────────────────────────────────────────────────────────
+
 
 class NB201Mutator:
     """Single-edge op-flip mutation. Up to 5 retries for distinctness."""
@@ -95,9 +103,7 @@ class NB201Mutator:
             current = genome.edges[edge_idx]
             others = [op for op in OP_NAMES if op != current]
             new_op = self.rng.choice(others)
-            new_edges = tuple(
-                new_op if i == edge_idx else op for i, op in enumerate(genome.edges)
-            )
+            new_edges = tuple(new_op if i == edge_idx else op for i, op in enumerate(genome.edges))
             candidate = NB201Genome(edges=new_edges)  # type: ignore[arg-type]
             if candidate.arch_id != genome.arch_id:
                 return candidate
@@ -111,6 +117,7 @@ def random_nb201_genome(rng: random.Random | None = None) -> NB201Genome:
 
 
 # ── Cell-structure features (also expose to RLM behavior discovery) ──────────
+
 
 def cell_features(genome: NB201Genome) -> dict[str, float]:
     """Pre-computed scalar features over the cell. The RLM behavior-discovery
@@ -137,7 +144,7 @@ def cell_features(genome: NB201Genome) -> dict[str, float]:
 def _longest_active_path(edges: tuple[NB201Op, ...]) -> int:
     """Length of the longest path 0→3 through non-`none` edges. Capped at 3."""
     adj: dict[int, list[int]] = {0: [], 1: [], 2: [], 3: []}
-    for (src, dst), op in zip(_EDGE_PAIRS, edges):
+    for (src, dst), op in zip(_EDGE_PAIRS, edges, strict=True):
         if op != "none":
             adj[dst].append(src)
     # Memoized DFS on a 4-node DAG; trivially terminates.
@@ -156,6 +163,7 @@ def _longest_active_path(edges: tuple[NB201Op, ...]) -> int:
 
 
 # ── Behavior descriptors ─────────────────────────────────────────────────────
+
 
 def nb201_behavior_default(genome: NB201Genome) -> tuple[float, float, float, float]:
     """4-D hand-curated baseline behavior space.
@@ -177,6 +185,7 @@ def nb201_behavior_default(genome: NB201Genome) -> tuple[float, float, float, fl
 
 # ── Synthetic fitness surrogate ──────────────────────────────────────────────
 
+
 def synthetic_fitness(genome: NB201Genome) -> FitnessResult:
     """Closed-form proxy fitness — no training, no LLM call.
 
@@ -192,8 +201,7 @@ def synthetic_fitness(genome: NB201Genome) -> FitnessResult:
     """
     f = cell_features(genome)
     if f["depth_proxy"] == 0:  # disconnected — invalid arch
-        return FitnessResult(score=float("-inf"),
-                             error="disconnected cell (no path 0->3)")
+        return FitnessResult(score=float("-inf"), error="disconnected cell (no path 0->3)")
 
     base = 60.0
     capacity = 4.0 * math.sqrt(f["n_conv_3x3"]) + 1.5 * f["n_conv_1x1"]
@@ -204,12 +212,17 @@ def synthetic_fitness(genome: NB201Genome) -> FitnessResult:
     score = base + capacity + flow - penalty + jitter
     return FitnessResult(
         score=score,
-        metadata={"arch_id": genome.arch_id, "synthetic": True,
-                  "n_conv_3x3": f["n_conv_3x3"], "depth_proxy": f["depth_proxy"]},
+        metadata={
+            "arch_id": genome.arch_id,
+            "synthetic": True,
+            "n_conv_3x3": f["n_conv_3x3"],
+            "depth_proxy": f["depth_proxy"],
+        },
     )
 
 
 # ── Real-data adapter (cached lookup over nats_bench) ────────────────────────
+
 
 def cached_fitness(
     api: Any,
@@ -230,18 +243,23 @@ def cached_fitness(
         try:
             idx = api.query_index_by_arch(genome.to_arch_str())
             if idx < 0:
-                return FitnessResult(score=float("-inf"),
-                                     error=f"arch {genome.arch_id} not in cache")
+                return FitnessResult(
+                    score=float("-inf"), error=f"arch {genome.arch_id} not in cache"
+                )
             info = api.get_more_info(idx, dataset, hp=epoch, is_random=False)
             score = float(info.get(metric, info.get("test-accuracy", 0.0)))
             return FitnessResult(
                 score=score,
-                metadata={"arch_id": genome.arch_id, "dataset": dataset,
-                          "metric": metric, "epoch": epoch, "nb201_idx": idx},
+                metadata={
+                    "arch_id": genome.arch_id,
+                    "dataset": dataset,
+                    "metric": metric,
+                    "epoch": epoch,
+                    "nb201_idx": idx,
+                },
             )
         except Exception as exc:
-            return FitnessResult(score=float("-inf"),
-                                 error=f"nb201 lookup failed: {exc!r}")
+            return FitnessResult(score=float("-inf"), error=f"nb201 lookup failed: {exc!r}")
 
     return fitness_fn
 

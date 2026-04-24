@@ -20,8 +20,9 @@ import ast
 import json
 import logging
 import re
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -70,22 +71,35 @@ class BehaviorDimSpec(BaseModel):
         if not self.field_path and not self.expression:
             raise ValueError(f"BehaviorDimSpec {self.name!r} needs field_path or expression")
         if self.field_path and self.expression:
-            raise ValueError(f"BehaviorDimSpec {self.name!r}: pick field_path OR expression, not both")
+            raise ValueError(
+                f"BehaviorDimSpec {self.name!r}: pick field_path OR expression, not both"
+            )
 
 
 # Pre-defined safe operators. Each takes the resolved value + params, returns float.
 # `min`/`max` aliases of `lo`/`hi` accepted to match LM-natural output.
-def _normalize(v: Any, lo: float | None = None, hi: float | None = None,
-               min: float | None = None, max: float | None = None) -> float:
+def _normalize(
+    v: Any,
+    lo: float | None = None,
+    hi: float | None = None,
+    min: float | None = None,
+    max: float | None = None,
+) -> float:
     lo = lo if lo is not None else min if min is not None else 0.0
     hi = hi if hi is not None else max if max is not None else 1.0
     builtin_max, builtin_min = __builtins__["max"], __builtins__["min"]  # type: ignore[index]
     return builtin_max(0.0, builtin_min(1.0, (float(v) - lo) / (hi - lo + 1e-10)))
 
 
-def _log_normalize(v: Any, hi: float | None = None, max: float | None = None,
-                   lo: float | None = None, min: float | None = None) -> float:
+def _log_normalize(
+    v: Any,
+    hi: float | None = None,
+    max: float | None = None,
+    lo: float | None = None,
+    min: float | None = None,
+) -> float:
     import math as _m
+
     hi = hi if hi is not None else max if max is not None else 1.0
     builtin_max, builtin_min = __builtins__["max"], __builtins__["min"]  # type: ignore[index]
     return builtin_max(0.0, builtin_min(1.0, _m.log(float(v) + 1) / _m.log(hi + 1)))
@@ -116,13 +130,19 @@ OPERATOR_REGISTRY: dict[str, Callable[..., float]] = {
 # bare-name lookups, and a tiny set of safe functions are permitted.
 
 _SAFE_FUNCS: dict[str, Callable[..., Any]] = {
-    "abs": abs, "min": min, "max": max, "len": len,
-    "int": int, "float": float, "round": round,
+    "abs": abs,
+    "min": min,
+    "max": max,
+    "len": len,
+    "int": int,
+    "float": float,
+    "round": round,
 }
 
 
 def _safe_eval(expr: str, scope: dict[str, Any]) -> Any:
     import ast as _ast
+
     tree = _ast.parse(expr, mode="eval")
 
     def _eval(node: _ast.AST) -> Any:
@@ -137,15 +157,20 @@ def _safe_eval(expr: str, scope: dict[str, Any]) -> Any:
                 return _SAFE_FUNCS[node.id]
             raise ValueError(f"unknown name: {node.id!r}")
         if isinstance(node, _ast.BinOp):
-            l, r = _eval(node.left), _eval(node.right)
-            ops = {_ast.Add: lambda a, b: a + b, _ast.Sub: lambda a, b: a - b,
-                   _ast.Mult: lambda a, b: a * b, _ast.Div: lambda a, b: a / b,
-                   _ast.FloorDiv: lambda a, b: a // b, _ast.Mod: lambda a, b: a % b,
-                   _ast.Pow: lambda a, b: a ** b}
+            left, right = _eval(node.left), _eval(node.right)
+            ops = {
+                _ast.Add: lambda a, b: a + b,
+                _ast.Sub: lambda a, b: a - b,
+                _ast.Mult: lambda a, b: a * b,
+                _ast.Div: lambda a, b: a / b,
+                _ast.FloorDiv: lambda a, b: a // b,
+                _ast.Mod: lambda a, b: a % b,
+                _ast.Pow: lambda a, b: a**b,
+            }
             op_fn = ops.get(type(node.op))
             if op_fn is None:
                 raise ValueError(f"binop not allowed: {type(node.op).__name__}")
-            return op_fn(l, r)
+            return op_fn(left, right)
         if isinstance(node, _ast.UnaryOp):
             v = _eval(node.operand)
             if isinstance(node.op, _ast.USub):
@@ -154,22 +179,25 @@ def _safe_eval(expr: str, scope: dict[str, Any]) -> Any:
                 return +v
             raise ValueError(f"unary op not allowed: {type(node.op).__name__}")
         if isinstance(node, _ast.Compare):
-            l = _eval(node.left)
-            for op, comp in zip(node.ops, node.comparators):
-                r = _eval(comp)
-                if isinstance(op, _ast.Eq) and not (l == r):
+            left = _eval(node.left)
+            for op, comp in zip(node.ops, node.comparators, strict=True):
+                right = _eval(comp)
+                if (
+                    isinstance(op, _ast.Eq)
+                    and left != right
+                    or isinstance(op, _ast.NotEq)
+                    and left == right
+                    or isinstance(op, _ast.Lt)
+                    and not (left < right)
+                    or isinstance(op, _ast.LtE)
+                    and not (left <= right)
+                    or isinstance(op, _ast.Gt)
+                    and not (left > right)
+                    or isinstance(op, _ast.GtE)
+                    and not (left >= right)
+                ):
                     return False
-                elif isinstance(op, _ast.NotEq) and not (l != r):
-                    return False
-                elif isinstance(op, _ast.Lt) and not (l < r):
-                    return False
-                elif isinstance(op, _ast.LtE) and not (l <= r):
-                    return False
-                elif isinstance(op, _ast.Gt) and not (l > r):
-                    return False
-                elif isinstance(op, _ast.GtE) and not (l >= r):
-                    return False
-                l = r
+                left = right
             return True
         if isinstance(node, _ast.IfExp):
             return _eval(node.body) if _eval(node.test) else _eval(node.orelse)
@@ -197,7 +225,9 @@ def make_behavior_fn_from_specs(
     """Compile a list of BehaviorDimSpec into a callable behavior_fn."""
     for s in specs:
         if s.operator not in OPERATOR_REGISTRY:
-            raise ValueError(f"unknown operator {s.operator!r}; registered: {list(OPERATOR_REGISTRY)}")
+            raise ValueError(
+                f"unknown operator {s.operator!r}; registered: {list(OPERATOR_REGISTRY)}"
+            )
 
     def behavior_fn(genome: Any) -> tuple[float, ...]:
         d = genome.to_dict() if hasattr(genome, "to_dict") else dict(genome)

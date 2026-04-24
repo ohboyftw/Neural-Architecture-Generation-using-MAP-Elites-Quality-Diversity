@@ -13,7 +13,8 @@ The negative sign is so MAP-Elites' "maximize fitness" rule selects stable
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from nagme.core import FitnessResult
 
@@ -82,7 +83,7 @@ class SpectralProxyFitness:
 
         data_iter = iter(dataloader)
         try:
-            for step in range(self._num_steps):
+            for _step in range(self._num_steps):
                 try:
                     x, y = next(data_iter)
                 except StopIteration:

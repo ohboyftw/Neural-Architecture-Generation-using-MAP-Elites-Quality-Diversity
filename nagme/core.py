@@ -9,7 +9,9 @@ functions return typed results.
 
 from __future__ import annotations
 
-from typing import Any, Callable, Protocol, TypeAlias, TypeVar, runtime_checkable
+from collections.abc import Callable
+from contextlib import AbstractContextManager
+from typing import Any, Generic, Protocol, TypeAlias, TypeVar, runtime_checkable
 
 from pydantic import BaseModel, Field
 
@@ -23,7 +25,7 @@ class Genome(Protocol):
     def to_dict(self) -> dict[str, Any]: ...
 
     @classmethod
-    def from_dict(cls, d: dict[str, Any]) -> "Genome": ...
+    def from_dict(cls, d: dict[str, Any]) -> Genome: ...
 
 
 G = TypeVar("G", bound=Genome)
@@ -64,10 +66,6 @@ FitnessFn: TypeAlias = Callable[[Any], FitnessResult]
 """B4: genome -> FitnessResult. Must never raise; failures populate `error`."""
 
 
-from contextlib import AbstractContextManager
-from typing import Generic
-
-
 @runtime_checkable
 class Evaluator(Protocol[G]):
     """B6: stateful fitness evaluator with lifecycle hooks.
@@ -98,7 +96,7 @@ class FunctionEvaluator(Generic[G]):
         return None
 
 
-def as_fitness_fn(evaluator: "Evaluator[G]") -> FitnessFn:
+def as_fitness_fn(evaluator: Evaluator[G]) -> FitnessFn:
     """Wrap an Evaluator's evaluate() as a FitnessFn that never raises.
 
     Any exception from evaluator.evaluate() becomes a graceful
@@ -125,7 +123,7 @@ class EvaluatorContext(AbstractContextManager, Generic[G]):
     drive a Searcher without writing setup/teardown boilerplate.
     """
 
-    def __init__(self, evaluator: "Evaluator[G]") -> None:
+    def __init__(self, evaluator: Evaluator[G]) -> None:
         self._evaluator = evaluator
 
     def __enter__(self) -> FitnessFn:
