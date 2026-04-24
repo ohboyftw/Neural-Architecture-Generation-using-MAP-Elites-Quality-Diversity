@@ -1,0 +1,291 @@
+{
+  "version": "1",
+  "behavior_dims": 4,
+  "resolution": 4,
+  "behavior_bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "genome_cls": "nagme.integrations.scaffold_search.ScaffoldGenome",
+  "elites": [
+    {
+      "cell_idx": [
+        3,
+        0,
+        3,
+        2
+      ],
+      "fitness": 0.0,
+      "genome": {
+        "scaffold_type": "decompose",
+        "temperature": 0.3,
+        "sub_lm": "kimi-k2.5",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        1.0,
+        0.19999999999999998,
+        1.0,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.0,
+        "n_problems": 7,
+        "arch_id": "50098fd27841",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "decompose",
+        "expected_calls": 21
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "fitness": 0.0,
+      "genome": {
+        "scaffold_type": "cot_verify",
+        "temperature": 0.4,
+        "sub_lm": "glm-5",
+        "system_prompt_id": 2
+      },
+      "behavior": [
+        0.5,
+        0.26666666666666666,
+        0.6666666666666666,
+        0.4
+      ],
+      "metadata": {
+        "solve_rate": 0.0,
+        "n_problems": 7,
+        "arch_id": "cd536a557ab5",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "cot_verify",
+        "expected_calls": 14
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "cot_verify",
+        "temperature": 1.0,
+        "sub_lm": "qwen3-coder-next",
+        "system_prompt_id": 0
+      },
+      "behavior": [
+        0.5,
+        0.6666666666666666,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "5b17dbff0432",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "cot_verify",
+        "expected_calls": 14
+      }
+    },
+    {
+      "cell_idx": [
+        3,
+        0,
+        3,
+        0
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "decompose",
+        "temperature": 0.3,
+        "sub_lm": "kimi-k2.5",
+        "system_prompt_id": 0
+      },
+      "behavior": [
+        1.0,
+        0.19999999999999998,
+        1.0,
+        0.0
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "d449a12d5ee5",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "decompose",
+        "expected_calls": 21
+      }
+    },
+    {
+      "cell_idx": [
+        3,
+        2,
+        0,
+        0
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "cot_reflect",
+        "temperature": 1.0,
+        "sub_lm": "qwen3-coder-next",
+        "system_prompt_id": 0
+      },
+      "behavior": [
+        1.0,
+        0.6666666666666666,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "20c8c0f2bea0",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "cot_reflect",
+        "expected_calls": 21
+      }
+    },
+    {
+      "cell_idx": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "fitness": 0.0,
+      "genome": {
+        "scaffold_type": "decompose",
+        "temperature": 0.3,
+        "sub_lm": "qwen3-coder-next",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        1.0,
+        0.19999999999999998,
+        0.0,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.0,
+        "n_problems": 7,
+        "arch_id": "b69e07633ae2",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "decompose",
+        "expected_calls": 21
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "fitness": 0.0,
+      "genome": {
+        "scaffold_type": "cot_verify",
+        "temperature": 0.4,
+        "sub_lm": "qwen3-coder-next",
+        "system_prompt_id": 2
+      },
+      "behavior": [
+        0.5,
+        0.26666666666666666,
+        0.0,
+        0.4
+      ],
+      "metadata": {
+        "solve_rate": 0.0,
+        "n_problems": 7,
+        "arch_id": "be92e04c89c7",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "cot_verify",
+        "expected_calls": 14
+      }
+    },
+    {
+      "cell_idx": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "decompose",
+        "temperature": 0.6,
+        "sub_lm": "kimi-k2.5",
+        "system_prompt_id": 0
+      },
+      "behavior": [
+        1.0,
+        0.39999999999999997,
+        1.0,
+        0.0
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "14be45783c6a",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "decompose",
+        "expected_calls": 21
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        3,
+        2
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 0.3,
+        "sub_lm": "kimi-k2.5",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        0.0,
+        0.19999999999999998,
+        1.0,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "55e6bcebdfd1",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    }
+  ],
+  "stats": {
+    "total_evaluations": 11,
+    "improvements": 9
+  }
+}

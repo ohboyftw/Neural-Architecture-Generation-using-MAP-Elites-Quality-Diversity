@@ -1,0 +1,29 @@
+{
+  "version": "1",
+  "behavior_dims": 4,
+  "resolution": 4,
+  "behavior_bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "genome_cls": "nagme.integrations.scaffold_search.ScaffoldGenome",
+  "elites": [],
+  "stats": {
+    "total_evaluations": 0,
+    "improvements": 0
+  }
+}

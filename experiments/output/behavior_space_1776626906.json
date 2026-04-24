@@ -1,0 +1,304 @@
+{
+  "specs": [
+    {
+      "name": "prelude_depth",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "prelude_layers",
+      "description": "Number of prelude transformer layers before the recurrent loop",
+      "params": {
+        "lo": 2,
+        "hi": 8
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "recurrence_depth",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "max_loop_iters",
+      "description": "Maximum number of recurrent loop iterations (ACT halting bound)",
+      "params": {
+        "lo": 4,
+        "hi": 32
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "lora_capacity",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "lora_rank",
+      "description": "LoRA adaptation rank for parameter-efficient tuning",
+      "params": {
+        "lo": 4,
+        "hi": 32
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "moe_sparsity",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_experts_per_tok / n_experts",
+      "description": "Fraction of total experts activated per token (routing density)",
+      "params": {
+        "lo": 0.01,
+        "hi": 1
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "attention_type",
+      "operator": "binary_eq",
+      "field_path": null,
+      "expression": "attn_type",
+      "description": "Whether using Multi-Head Latent Attention (MLA) vs Grouped Query Attention (GQA)",
+      "params": {
+        "target": "mla"
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "samples_used": [
+    {
+      "prelude_layers": 7,
+      "coda_layers": 1,
+      "max_loop_iters": 17,
+      "n_experts": 32,
+      "n_experts_per_tok": 4,
+      "expert_dim": 1024,
+      "lora_rank": 16,
+      "n_shared_experts": 7,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 4,
+      "coda_layers": 3,
+      "max_loop_iters": 19,
+      "n_experts": 64,
+      "n_experts_per_tok": 2,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 8,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 2,
+      "coda_layers": 2,
+      "max_loop_iters": 22,
+      "n_experts": 16,
+      "n_experts_per_tok": 4,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 6,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 4,
+      "coda_layers": 8,
+      "max_loop_iters": 29,
+      "n_experts": 64,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 4,
+      "n_shared_experts": 1,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 8,
+      "coda_layers": 6,
+      "max_loop_iters": 16,
+      "n_experts": 4,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 8,
+      "n_shared_experts": 3,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 8,
+      "coda_layers": 2,
+      "max_loop_iters": 6,
+      "n_experts": 8,
+      "n_experts_per_tok": 3,
+      "expert_dim": 1024,
+      "lora_rank": 4,
+      "n_shared_experts": 4,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 4,
+      "max_loop_iters": 19,
+      "n_experts": 4,
+      "n_experts_per_tok": 4,
+      "expert_dim": 128,
+      "lora_rank": 32,
+      "n_shared_experts": 5,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 3,
+      "coda_layers": 4,
+      "max_loop_iters": 12,
+      "n_experts": 16,
+      "n_experts_per_tok": 1,
+      "expert_dim": 512,
+      "lora_rank": 32,
+      "n_shared_experts": 1,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 3,
+      "coda_layers": 1,
+      "max_loop_iters": 6,
+      "n_experts": 8,
+      "n_experts_per_tok": 4,
+      "expert_dim": 512,
+      "lora_rank": 8,
+      "n_shared_experts": 3,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 5,
+      "coda_layers": 8,
+      "max_loop_iters": 32,
+      "n_experts": 64,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 1,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 4,
+      "max_loop_iters": 16,
+      "n_experts": 64,
+      "n_experts_per_tok": 1,
+      "expert_dim": 512,
+      "lora_rank": 4,
+      "n_shared_experts": 3,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 7,
+      "max_loop_iters": 4,
+      "n_experts": 8,
+      "n_experts_per_tok": 1,
+      "expert_dim": 256,
+      "lora_rank": 8,
+      "n_shared_experts": 0,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    }
+  ],
+  "elapsed_seconds": 97.24255204200745,
+  "main_model": "<dspy.clients.lm.LM object at 0x000001547509AE40>",
+  "sub_model": "<dspy.clients.lm.LM object at 0x000001547507A490>"
+}
