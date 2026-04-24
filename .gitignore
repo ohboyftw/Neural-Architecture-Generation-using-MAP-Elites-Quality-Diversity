@@ -49,3 +49,6 @@ orchestrate/.orchestration/
 
 # mkdocs build output
 site/
+
+# Examples output
+examples/output/
