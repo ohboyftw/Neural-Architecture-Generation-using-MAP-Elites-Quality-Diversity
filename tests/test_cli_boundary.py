@@ -255,3 +255,48 @@ def test_stats_on_invalid_grid_version_exits_one(tmp_path: Path) -> None:
     )
     result = CliRunner().invoke(main, ["stats", "--grid", str(bad_grid)])
     assert result.exit_code == 1
+
+
+# ── P2 cleanup: schema tightening + from_yaml classmethod ─────────────────
+
+def test_grid_config_resolution_rejects_zero_and_negative():
+    """resolution=0 and resolution<0 must fail Pydantic validation."""
+    with pytest.raises(ValidationError):
+        GridConfig(behavior_dims=2, resolution=0)
+    with pytest.raises(ValidationError):
+        GridConfig(behavior_dims=2, resolution=-3)
+
+
+def test_grid_config_resolution_accepts_positive():
+    GridConfig(behavior_dims=2, resolution=1)
+    GridConfig(behavior_dims=2, resolution=100)
+
+
+def test_run_config_from_yaml_roundtrips_via_model_dump(tmp_path: Path):
+    """Round-trip: dump a valid RunConfig to YAML, reload via from_yaml,
+    objects compare equal."""
+    original = RunConfig(
+        search_space="scaffold",
+        evaluator="synthetic",
+        grid=GridConfig(behavior_dims=2, resolution=8,
+                        behavior_bounds=[(0.0, 1.0), (0.0, 1.0)]),
+        num_iterations=5,
+        output_dir=tmp_path / "out",
+    )
+    yaml_path = tmp_path / "config.yaml"
+    yaml_path.write_text(yaml.safe_dump(original.model_dump(mode="json")))
+
+    reloaded = RunConfig.from_yaml(yaml_path)
+    assert reloaded == original
+
+
+def test_run_config_from_yaml_raises_on_missing_file(tmp_path: Path):
+    with pytest.raises(FileNotFoundError):
+        RunConfig.from_yaml(tmp_path / "does-not-exist.yaml")
+
+
+def test_run_config_from_yaml_raises_validation_error_on_bad_schema(tmp_path: Path):
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("search_space: scaffold\nnum_iterations: -1\n")
+    with pytest.raises(ValidationError):
+        RunConfig.from_yaml(bad)
