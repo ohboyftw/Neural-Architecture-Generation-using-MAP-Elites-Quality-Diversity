@@ -187,12 +187,14 @@ class Searcher(Generic[G]):
         behavior_fn: BehaviorFn,
         fitness_fn: FitnessFn,
         random_genome_fn: "Callable[[], G] | None" = None,  # noqa: F821
+        runner: "Any | None" = None,
     ):
         self.grid = grid
         self.mutator = mutator
         self.behavior_fn = behavior_fn
         self.fitness_fn = fitness_fn
         self.random_genome_fn = random_genome_fn
+        self.runner = runner
 
     def initialize(self, seeds: list[G]) -> dict[str, Any]:
         """Seed the archive with a list of genomes (e.g., random or RLM-generated)."""
@@ -219,6 +221,37 @@ class Searcher(Generic[G]):
         improved = self.grid.add(child, result.score, behavior, result.metadata)
         return {"improved": improved, "score": result.score,
                 "behavior": behavior, "child_id": child.arch_id}
+
+    def step_batch(self, n: int) -> list[dict[str, Any]]:
+        """Batched iteration using self.runner. Falls back to n step() calls."""
+        if self.runner is None or n <= 0:
+            return [self.step() for _ in range(max(0, n))]
+
+        parents: list[G] = []
+        for _ in range(n):
+            parent = self.grid.sample_elite()
+            if parent is None:
+                if self.random_genome_fn is None:
+                    return [{"improved": False, "error": "empty grid + no random_genome_fn"}]
+                parent = self.random_genome_fn()
+            parents.append(parent)
+
+        children = [self.mutator.mutate(p) for p in parents]
+
+        from nagme.core import FunctionEvaluator
+        evaluator = FunctionEvaluator(self.fitness_fn)
+        results = self.runner.evaluate_batch(children, evaluator)
+
+        outcomes: list[dict[str, Any]] = []
+        for child, result in zip(children, results):
+            if not result.is_valid():
+                outcomes.append({"improved": False, "error": result.error, "child_id": child.arch_id})
+                continue
+            behavior = self.behavior_fn(child)
+            improved = self.grid.add(child, result.score, behavior, result.metadata)
+            outcomes.append({"improved": improved, "score": result.score,
+                             "behavior": behavior, "child_id": child.arch_id})
+        return outcomes
 
     def run(self, num_iterations: int, log_every: int = 10) -> dict[str, Any]:
         """Run num_iterations of MAP-Elites. Returns final stats."""

@@ -12,6 +12,7 @@ from nagme.core import (
     as_fitness_fn,
 )
 from nagme.mapelites import Grid, Searcher
+from nagme.runners import ProcessPoolRunner, Runner, SerialRunner
 
 __all__ = [
     "BehaviorFn",
@@ -23,7 +24,10 @@ __all__ = [
     "Genome",
     "Grid",
     "Mutator",
+    "ProcessPoolRunner",
+    "Runner",
     "Searcher",
+    "SerialRunner",
     "as_fitness_fn",
 ]
 
