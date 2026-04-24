@@ -1,0 +1,31 @@
+# NAGME CLI demo config — scaffold search space + synthetic fitness.
+#
+# Run:
+#   py -m nagme run --config examples/cli_demo.yaml
+#
+# Writes grid.json to examples/output/cli_demo/ (gitignored). Completes in
+# well under 60s on CPU.
+
+search_space: scaffold
+
+evaluator: synthetic
+evaluator_args:
+  seed: 0
+  noise_std: 0.5
+
+grid:
+  behavior_dims: 4
+  resolution: 6
+  behavior_bounds:
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+    - [0.0, 1.0]
+
+runner: serial
+runner_args: {}
+
+num_iterations: 200
+seed_count: 16
+log_every: 50
+output_dir: examples/output/cli_demo

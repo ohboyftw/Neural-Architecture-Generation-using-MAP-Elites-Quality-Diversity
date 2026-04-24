@@ -1,0 +1,1673 @@
+{
+  "version": "1",
+  "behavior_dims": 4,
+  "resolution": 5,
+  "behavior_bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "genome_cls": "nagme.integrations.nasbench201.NB201Genome",
+  "elites": [
+    {
+      "cell_idx": [
+        1,
+        1,
+        0,
+        4
+      ],
+      "fitness": 77.51485424949239,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "skip_connect",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.37037037037037035,
+        0.3333333333333333,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "785f32e16282",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "fitness": 59.106854249492386,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.35185185185185186,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "a1856f0da2e6",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "fitness": 67.864,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.2222222222222222,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "d42f687d51f0",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        0,
+        4
+      ],
+      "fitness": 76.895,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.24074074074074073,
+        0.16666666666666666,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "a35ecd9fbbcf",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        1,
+        2
+      ],
+      "fitness": 60.926,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "993761838f8e",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        2
+      ],
+      "fitness": 68.46,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.2037037037037037,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "127820f022d8",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        4
+      ],
+      "fitness": 77.499,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.2222222222222222,
+        0.3333333333333333,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "83cb96a1f077",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        0,
+        2
+      ],
+      "fitness": 67.89220323027551,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5185185185185185,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "082b38aec5ec",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        0,
+        4
+      ],
+      "fitness": 76.91920323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5370370370370371,
+        0.16666666666666666,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "e10435e8d09f",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        2,
+        2
+      ],
+      "fitness": 52.999,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.16666666666666666,
+        0.5,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "deb223a0a6df",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "fitness": 60.457,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_1x1",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.2037037037037037,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "3ec20bd21d3d",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "fitness": 35.637,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.0,
+        0.8333333333333334,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "73f229dd442d",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        0,
+        4
+      ],
+      "fitness": 77.07485424949239,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.3888888888888889,
+        0.16666666666666666,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "86547a485a56",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "fitness": 51.401,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_1x1",
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.16666666666666666,
+        0.5,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "c37e30fbc4cd",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        1,
+        0,
+        4
+      ],
+      "fitness": 77.11020323027552,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5185185185185185,
+        0.3333333333333333,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "e91f0c8f53d2",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        4
+      ],
+      "fitness": 78.396,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "f12ae63ce8d8",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "fitness": 60.56585424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.35185185185185186,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "a91b26656355",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "fitness": 61.088854249492385,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "748bb232773c",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "fitness": 69.289,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.6666666666666666,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "37d592b3350d",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        2,
+        1
+      ],
+      "fitness": 51.52885424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.5,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "eff7787c51b0",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "fitness": 68.40920323027551,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "98dfdd138d05",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        1,
+        2
+      ],
+      "fitness": 60.373203230275514,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "891ad8466889",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "fitness": 59.484,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "dcd4366c9060",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "fitness": 69.13585424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.5,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "89c0f5f757fb",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        4
+      ],
+      "fitness": 78.61185424949238,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.6666666666666666,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "c6eb69b5429b",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "fitness": 59.908,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "4d60027e8004",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "fitness": 53.417,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "fa5f492b945d",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        0,
+        2
+      ],
+      "fitness": 68.61485424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.35185185185185186,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "46693e3abbce",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "fitness": 58.91120323027551,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "4f304d76a65f",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "fitness": 58.881,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.2037037037037037,
+        0.16666666666666666,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "10a172c45671",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        2,
+        2
+      ],
+      "fitness": 52.91685424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.5,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "09f1ed370eb8",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        0,
+        2
+      ],
+      "fitness": 68.11885424949239,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.37037037037037035,
+        0.16666666666666666,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "b39367de727a",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        1,
+        4
+      ],
+      "fitness": 61.518,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "skip_connect",
+          "nor_conv_1x1",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.2037037037037037,
+        0.16666666666666666,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "4a7f75201ba6",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "fitness": 51.033,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "none",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.5,
+        0.5,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "3b762cedc085",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        1,
+        4
+      ],
+      "fitness": 62.116854249492384,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.35185185185185186,
+        0.16666666666666666,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "a80a25087a78",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "fitness": 61.476,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.5,
+        0.3333333333333333,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "bf39f9392550",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        2,
+        1
+      ],
+      "fitness": 50.47520323027551,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.0,
+        0.5,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "123d945d0e7b",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        4
+      ],
+      "fitness": 78.699,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.8333333333333334,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "6bead64f70a3",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        1,
+        4
+      ],
+      "fitness": 61.82820323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.16666666666666666,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "3a15f82998dc",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        2,
+        0,
+        4
+      ],
+      "fitness": 77.71920323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.5,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "68c913757c1f",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "fitness": 51.966,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "65a533ad55f6",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fitness": 59.482854249492384,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "aa62f65bcefa",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        2,
+        1
+      ],
+      "fitness": 49.564,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.5,
+        0.5,
+        0.3333333333333333
+      ],
+      "metadata": {
+        "arch_id": "503893c91914",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        2
+      ],
+      "fitness": 67.388,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.8333333333333334,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "metadata": {
+        "arch_id": "7f2414ac27b8",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fitness": 76.74,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "cbc6abc3e324",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "fitness": 62.558854249492384,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "60d5ab7aa42e",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        1,
+        4
+      ],
+      "fitness": 62.47,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_1x1",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.3333333333333333,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "74be25609d4a",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        0,
+        2,
+        4
+      ],
+      "fitness": 54.271854249492385,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3333333333333333,
+        0.16666666666666666,
+        0.5,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "7aca9485de3f",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        4
+      ],
+      "fitness": 62.949,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.5,
+        0.3333333333333333,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "c4317242c895",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        0,
+        2,
+        4
+      ],
+      "fitness": 53.552203230275516,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "9208d0ec2928",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "fitness": 54.944,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666666666,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "3316e9fd55a0",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        2,
+        4
+      ],
+      "fitness": 52.863,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "none",
+          "none",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.5,
+        0.5,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "b9ba528b1b77",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        0,
+        2,
+        4
+      ],
+      "fitness": 54.202,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.18518518518518517,
+        0.16666666666666666,
+        0.5,
+        1.0
+      ],
+      "metadata": {
+        "arch_id": "119ce2d3ccc6",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    }
+  ],
+  "stats": {
+    "total_evaluations": 2017,
+    "improvements": 175
+  }
+}

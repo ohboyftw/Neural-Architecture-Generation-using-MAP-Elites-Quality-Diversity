@@ -1,0 +1,246 @@
+{
+  "specs": [
+    {
+      "name": "param_cost",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "param_cost",
+      "description": "Model capacity: weighted parameter cost (3x3 conv=9, 1x1 conv=1)",
+      "params": {
+        "lo": 0,
+        "hi": 54
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "depth_proxy",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "depth_proxy",
+      "description": "Topological depth: longest active path from input to output node",
+      "params": {
+        "lo": 0,
+        "hi": 3
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "n_skip",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_skip",
+      "description": "Residual connectivity: count of skip-connect (identity) edges",
+      "params": {
+        "lo": 0,
+        "hi": 6
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "n_pool",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_pool",
+      "description": "Spatial pooling: count of 3x3 average-pooling edges",
+      "params": {
+        "lo": 0,
+        "hi": 6
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "n_none",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_none",
+      "description": "Architectural sparsity: count of zeroized (removed) edges",
+      "params": {
+        "lo": 0,
+        "hi": 6
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "samples_used": [
+    {
+      "n_none": 1.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 3.0,
+      "n_pool": 1.0,
+      "param_cost": 28.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 0.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 1.0,
+      "param_cost": 20.0,
+      "n_active_edges": 6.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 2.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 1.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 2.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 1.0,
+      "param_cost": 11.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 0.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 2.0,
+      "param_cost": 19.0,
+      "n_active_edges": 6.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 2.0,
+      "param_cost": 10.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 1.0,
+      "param_cost": 19.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 3.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 1.0,
+      "param_cost": 1.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 2.0,
+      "n_conv_1x1": 0.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 1.0,
+      "param_cost": 9.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 1.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 2.0,
+      "param_cost": 11.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 2.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    }
+  ],
+  "correlation_matrix": [
+    [
+      0.9999999999999998,
+      -0.005246724033669832,
+      -0.5754520166427954,
+      -0.4220760403443189,
+      -0.1737883434143536
+    ],
+    [
+      -0.005246724033669832,
+      1.0,
+      -0.0934028924988609,
+      0.5345224838248487,
+      -0.7130240959073809
+    ],
+    [
+      -0.5754520166427954,
+      -0.0934028924988609,
+      1.0000000000000002,
+      -0.08737040566610382,
+      -0.233094795426971
+    ],
+    [
+      -0.4220760403443189,
+      0.5345224838248487,
+      -0.08737040566610382,
+      1.0000000000000002,
+      -0.24253562503633302
+    ],
+    [
+      -0.1737883434143536,
+      -0.7130240959073809,
+      -0.233094795426971,
+      -0.24253562503633302,
+      1.0000000000000002
+    ]
+  ],
+  "max_off_diagonal_abs_r": 0.7130240959073809,
+  "main_model": "<dspy.clients.lm.LM object at 0x0000025AF37B70E0>",
+  "sub_model": "<dspy.clients.lm.LM object at 0x0000025AF37925D0>"
+}

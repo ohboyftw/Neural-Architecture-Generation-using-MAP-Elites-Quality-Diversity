@@ -1,0 +1,18 @@
+# Core dependencies for legacy nag_mapelites_qd*.py scripts
+torch>=2.1
+numpy>=1.24
+pydantic>=2.5
+
+# Optional vision (used by legacy CIFAR-10 evaluator)
+torchvision>=0.16
+tqdm>=4.65
+
+# Test dependencies
+pytest>=7
+
+# DSPy integrations (P2.4 / P4.x — install if using nagme.integrations.dspy_*)
+# dspy-ai>=2.5
+# dspy-qwen-adapter   # optional but recommended when sub_lm is qwen3* / coder*
+
+# OpenMythos integration (P3 — pin a commit SHA; not on PyPI)
+# git+https://github.com/kyegomez/OpenMythos.git@<sha>

@@ -1,0 +1,30 @@
+site_name: NAGME
+site_description: MAP-Elites quality-diversity for neural architecture search
+repo_url: https://github.com/Nozomi1856/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - content.code.copy
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Concepts:
+      - Evaluators: concepts/evaluators.md
+      - Grids: concepts/grids-dense-vs-sparse.md
+      - Runners: concepts/runners.md
+  - API:
+      - core: api/core.md
+      - mapelites: api/mapelites.md
+      - router: api/router.md
+      - evaluators: api/evaluators.md
+      - runners: api/runners.md
+      - archive_bridge: api/archive_bridge.md
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences

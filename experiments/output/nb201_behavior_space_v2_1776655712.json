@@ -1,0 +1,219 @@
+{
+  "specs": [
+    {
+      "name": "pool_heavy_ratio",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_pool / max(n_conv_3x3 + 1, 1)",
+      "description": "Ratio of pooling operations to heavy 3x3 convolutions",
+      "params": {
+        "lo": 0.25,
+        "hi": 2
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "depth_per_edge",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "depth_proxy / max(n_active_edges, 1)",
+      "description": "Topological depth normalized by total active connectivity",
+      "params": {
+        "lo": 0.25,
+        "hi": 0.6
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "light_vs_heavy",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "(n_conv_1x1 + n_skip) / max(n_conv_3x3 + n_pool + 1, 1)",
+      "description": "Balance of light/residual ops versus heavy/pooling ops",
+      "params": {
+        "lo": 0.2,
+        "hi": 2
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "active_depth_ratio",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "depth_proxy / max(n_active_edges - 3, 1)",
+      "description": "Effective depth relative to excess connectivity beyond minimal DAG",
+      "params": {
+        "lo": 1,
+        "hi": 2
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "samples_used": [
+    {
+      "n_none": 1.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 3.0,
+      "n_pool": 1.0,
+      "param_cost": 28.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 0.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 1.0,
+      "param_cost": 20.0,
+      "n_active_edges": 6.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 2.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 1.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 2.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 1.0,
+      "param_cost": 11.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 0.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 2.0,
+      "param_cost": 19.0,
+      "n_active_edges": 6.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 2.0,
+      "param_cost": 10.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 2.0,
+      "n_pool": 1.0,
+      "param_cost": 19.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 3.0,
+      "n_conv_1x1": 1.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 1.0,
+      "param_cost": 1.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 2.0
+    },
+    {
+      "n_none": 2.0,
+      "n_skip": 2.0,
+      "n_conv_1x1": 0.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 1.0,
+      "param_cost": 9.0,
+      "n_active_edges": 4.0,
+      "depth_proxy": 1.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 0.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 1.0,
+      "n_pool": 2.0,
+      "param_cost": 11.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    },
+    {
+      "n_none": 1.0,
+      "n_skip": 1.0,
+      "n_conv_1x1": 2.0,
+      "n_conv_3x3": 0.0,
+      "n_pool": 2.0,
+      "param_cost": 2.0,
+      "n_active_edges": 5.0,
+      "depth_proxy": 3.0
+    }
+  ],
+  "correlation_matrix": [
+    [
+      1.0,
+      0.3785949591213292,
+      0.4527741282405382,
+      -0.003228276473765599
+    ],
+    [
+      0.3785949591213292,
+      1.0000000000000002,
+      -0.09831142817239065,
+      0.4955803374044371
+    ],
+    [
+      0.4527741282405382,
+      -0.09831142817239065,
+      0.9999999999999999,
+      -0.3529810257873639
+    ],
+    [
+      -0.003228276473765599,
+      0.4955803374044371,
+      -0.3529810257873639,
+      1.0000000000000002
+    ]
+  ],
+  "max_off_diagonal_abs_r": 0.4955803374044371,
+  "n_composite_expressions": 4,
+  "prompt_variant": "v2_composite_nudge"
+}

@@ -39,6 +39,9 @@ except ImportError:
     def trange(*args, **kwargs):
         return range(*args)
 
+import logging
+_legacy_logger = logging.getLogger("nagme.legacy")  # P1.1: visibility
+
 # Import from main module
 from nag_mapelites_qd import (
     CellType, OperationType, DatasetType,
@@ -431,8 +434,12 @@ class ArchitectureEvaluator:
             }
             
         except Exception as e:
+            # P1.1: log full traceback so silent eval failures become visible.
+            tb = traceback.format_exc()
             if self.logger:
-                self.logger.error(f"Minimal eval failed: {str(e)}")
+                self.logger.error(f"Minimal eval failed: {e}\n{tb}")
+            else:
+                _legacy_logger.error("Minimal eval failed: %s\n%s", e, tb)
             cleanup_memory()
             return {
                 'accuracy': 0.0,
@@ -484,8 +491,11 @@ class ArchitectureEvaluator:
             return metrics
             
         except Exception as e:
+            tb = traceback.format_exc()  # P1.1
             if self.logger:
-                self.logger.error(f"Zero-shot eval failed: {str(e)}")
+                self.logger.error(f"Zero-shot eval failed: {e}\n{tb}")
+            else:
+                _legacy_logger.error("Zero-shot eval failed: %s\n%s", e, tb)
             cleanup_memory()
             return {
                 'accuracy': 0.0,
@@ -613,8 +623,11 @@ class ArchitectureEvaluator:
             }
             
         except Exception as e:
+            tb = traceback.format_exc()  # P1.1
             if self.logger:
-                self.logger.error(f"Full eval failed: {str(e)}")
+                self.logger.error(f"Full eval failed: {e}\n{tb}")
+            else:
+                _legacy_logger.error("Full eval failed: %s\n%s", e, tb)
             cleanup_memory()
             return {
                 'accuracy': 0.0,
@@ -690,9 +703,12 @@ class SmartMutator:
                 new_spec = self._mutate_cross_paradigm(new_spec)
                 
             self.mutation_counts[mutation_type] += 1
-            
-        except Exception as e:
-            # Mutation failed - return original
+
+        except Exception as e:  # P1.1: log so failed mutations are visible
+            _legacy_logger.warning(
+                "SmartMutator: mutation '%s' failed (%s) — returning parent unchanged",
+                mutation_type, e,
+            )
             return arch_spec
             
         # Update ID

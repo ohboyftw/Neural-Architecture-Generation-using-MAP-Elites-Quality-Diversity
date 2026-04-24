@@ -1,0 +1,1981 @@
+{
+  "version": "1",
+  "behavior_dims": 5,
+  "resolution": 5,
+  "behavior_bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "genome_cls": "nagme.integrations.nasbench201.NB201Genome",
+  "elites": [
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "fitness": 76.943,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_1x1"
+        ]
+      },
+      "behavior": [
+        0.24074074074029492,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "01319b03ec9f",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      "fitness": 78.14885424949239,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.35185185185120027,
+        0.9999999999666667,
+        0.49999999999166667,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "267d1303ed78",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        2,
+        0,
+        0
+      ],
+      "fitness": 78.486,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.18518518518484225,
+        0.9999999999666667,
+        0.6666666666555555,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "e396d9d94b32",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "fitness": 65.337,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.6666666666444444,
+        0.33333333332777776,
+        0.33333333332777776,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "34f133a49555",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        1,
+        1
+      ],
+      "fitness": 57.446,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "skip_connect",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "688a3745fffa",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "fitness": 68.89,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.18518518518484225,
+        0.6666666666444444,
+        0.49999999999166667,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "3ed6d700176a",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fitness": 67.951,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.2222222222218107,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "4b96b15b3037",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        0,
+        1,
+        0
+      ],
+      "fitness": 73.99285424949238,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.35185185185120027,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "161befcc746c",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fitness": 68.09985424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_1x1",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3703703703696845,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "137d1c5e3d97",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        1,
+        0
+      ],
+      "fitness": 74.983,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.49999999999166667,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "0142abd396ef",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "fitness": 64.844,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "none",
+          "skip_connect",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.18518518518484225,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "e4d761c0f7b4",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        0,
+        0
+      ],
+      "fitness": 77.977,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_1x1",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.20370370370332647,
+        0.9999999999666667,
+        0.49999999999166667,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "f4aa2f948429",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        1,
+        1,
+        0
+      ],
+      "fitness": 74.26285424949238,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.9999999999666667,
+        0.33333333332777776,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "99382120e2a6",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "fitness": 60.423854249492386,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.35185185185120027,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "789c590972ef",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "fitness": 68.96685424949239,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.6666666666444444,
+        0.49999999999166667,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "c27d99e868f2",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "fitness": 60.004,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.20370370370332647,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "04eb9e900dc8",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      "fitness": 73.827,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.20370370370332647,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "896e95d928db",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fitness": 59.59085424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.3333333333222222,
+        0.33333333332777776,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "fa49a1e67256",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "fitness": 58.939,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.20370370370332647,
+        0.3333333333222222,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "54e1ee647d93",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        1,
+        0,
+        1
+      ],
+      "fitness": 62.308854249492384,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.9999999999666667,
+        0.33333333332777776,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "e5f3a5722054",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        0,
+        0,
+        1
+      ],
+      "fitness": 61.80785424949239,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.35185185185120027,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "5d5610a5334b",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "fitness": 76.83420323027552,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5370370370360426,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "829fbabd86b2",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        3,
+        0,
+        1,
+        0
+      ],
+      "fitness": 73.10320323027551,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5185185185175583,
+        0.9999999999666667,
+        0.0,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "7a41ec94963b",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        1,
+        1
+      ],
+      "fitness": 58.678,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "none",
+          "skip_connect",
+          "nor_conv_3x3",
+          "none",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "7bffa9c59ae6",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "fitness": 76.98985424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.3888888888881687,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "36e3bf00ec41",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fitness": 59.498,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.3333333333222222,
+        0.49999999999166667,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "ea4297294962",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      "fitness": 61.464,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "none",
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.6666666666444444,
+        0.0,
+        0.6666666666555555,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "c851132541d4",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "fitness": 67.85620323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5185185185175583,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "273e302ce010",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      "fitness": 61.235,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.6666666666444444,
+        0.49999999999166667,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "2a668b675ca7",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        2,
+        0,
+        0
+      ],
+      "fitness": 69.486,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.6666666666444444,
+        0.6666666666555555,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "dadcc179eafa",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "fitness": 61.15185424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.6666666666444444,
+        0.33333333332777776,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "16754ee1f57b",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        0,
+        1
+      ],
+      "fitness": 62.764,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.49999999999166667,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "8225073c4754",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        3,
+        0,
+        0
+      ],
+      "fitness": 67.388,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.6666666666444444,
+        0.8333333333194445,
+        0.0,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "7f2414ac27b8",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        3,
+        0,
+        0
+      ],
+      "fitness": 78.572,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.8333333333194445,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "c0d91c58528c",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        2,
+        1,
+        0
+      ],
+      "fitness": 72.181,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.9999999999666667,
+        0.6666666666555555,
+        0.33333333332777776,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "fc1885d3cddd",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        2,
+        0,
+        1
+      ],
+      "fitness": 59.352,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.6666666666444444,
+        0.6666666666555555,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "5894ab34c31c",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        0,
+        1,
+        1
+      ],
+      "fitness": 58.18785424949238,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.9999999999666667,
+        0.0,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "d34c4069feab",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "fitness": 59.106854249492386,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.35185185185120027,
+        0.3333333333222222,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "a1856f0da2e6",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "fitness": 65.14685424949238,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "skip_connect",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.6666666666444444,
+        0.16666666666388888,
+        0.33333333332777776,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "dd8c32ac0bf6",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        0,
+        1
+      ],
+      "fitness": 61.194,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "nor_conv_1x1",
+          "nor_conv_1x1",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.20370370370332647,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "02a0734d1c02",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        3,
+        1,
+        0,
+        0
+      ],
+      "fitness": 77.35920323027551,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "nor_conv_1x1",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "skip_connect"
+        ]
+      },
+      "behavior": [
+        0.5185185185175583,
+        0.9999999999666667,
+        0.33333333332777776,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "5852bbd7b2ab",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "fitness": 47.874,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.3333333333222222,
+        0.0,
+        0.33333333332777776,
+        0.49999999999166667
+      ],
+      "metadata": {
+        "arch_id": "e138295c38c2",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        1,
+        1
+      ],
+      "fitness": 54.649,
+      "genome": {
+        "edges": [
+          "none",
+          "skip_connect",
+          "none",
+          "skip_connect",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.6666666666444444,
+        0.33333333332777776,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "f75d7424e8cd",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "fitness": 70.825,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "skip_connect",
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.16666666666388888,
+        0.6666666666555555,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "ce715dc50731",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        2,
+        0,
+        0
+      ],
+      "fitness": 78.57685424949238,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.9999999999666667,
+        0.6666666666555555,
+        0.0,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "8d7e1b7210b0",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      "fitness": 59.77720323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_1x1",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.5185185185175583,
+        0.6666666666444444,
+        0.0,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "c7134b78a529",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "fitness": 56.40485424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.6666666666444444,
+        0.0,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "f4c01d47f908",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "fitness": 56.711,
+      "genome": {
+        "edges": [
+          "none",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.6666666666444444,
+        0.0,
+        0.8333333333194445,
+        0.16666666666388888
+      ],
+      "metadata": {
+        "arch_id": "38216519b6b3",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "fitness": 43.973,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.3333333333222222,
+        0.16666666666388888,
+        0.0,
+        0.6666666666555555
+      ],
+      "metadata": {
+        "arch_id": "dcbdfa44a385",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        2,
+        3,
+        0,
+        0,
+        1
+      ],
+      "fitness": 60.81620323027551,
+      "genome": {
+        "edges": [
+          "nor_conv_3x3",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_1x1",
+          "none",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.5185185185175583,
+        0.9999999999666667,
+        0.0,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "0eb08e66525c",
+        "synthetic": true,
+        "n_conv_3x3": 3.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        3,
+        0,
+        2,
+        0
+      ],
+      "fitness": 70.62085424949238,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "nor_conv_3x3"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.9999999999666667,
+        0.0,
+        0.6666666666555555,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "0b6580f446b4",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "fitness": 50.739,
+      "genome": {
+        "edges": [
+          "none",
+          "avg_pool_3x3",
+          "none",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.6666666666444444,
+        0.0,
+        0.6666666666555555,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "24965f162d47",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 2.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        2,
+        0,
+        1
+      ],
+      "fitness": 57.496,
+      "genome": {
+        "edges": [
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.3333333333222222,
+        0.6666666666555555,
+        0.0,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "8826b619bf68",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        1,
+        1
+      ],
+      "fitness": 56.919,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "none",
+          "skip_connect",
+          "skip_connect",
+          "none",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.9999999999666667,
+        0.33333333332777776,
+        0.33333333332777776,
+        0.33333333332777776
+      ],
+      "metadata": {
+        "arch_id": "0c8af7c74d1f",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        0,
+        3,
+        0
+      ],
+      "fitness": 68.29,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "nor_conv_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.9999999999666667,
+        0.0,
+        0.8333333333194445,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "e6254880fcba",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        2,
+        0
+      ],
+      "fitness": 68.098,
+      "genome": {
+        "edges": [
+          "avg_pool_3x3",
+          "avg_pool_3x3",
+          "skip_connect",
+          "avg_pool_3x3",
+          "skip_connect",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.9999999999666667,
+        0.33333333332777776,
+        0.6666666666555555,
+        0.0
+      ],
+      "metadata": {
+        "arch_id": "7d3113eaa452",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 3.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "fitness": 35.315,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.16666666666635802,
+        0.3333333333222222,
+        0.0,
+        0.0,
+        0.8333333333194445
+      ],
+      "metadata": {
+        "arch_id": "d7ba31414e1b",
+        "synthetic": true,
+        "n_conv_3x3": 1.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "fitness": 43.47785424949238,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "nor_conv_3x3",
+          "nor_conv_3x3",
+          "none",
+          "none"
+        ]
+      },
+      "behavior": [
+        0.33333333333271603,
+        0.3333333333222222,
+        0.0,
+        0.0,
+        0.6666666666555555
+      ],
+      "metadata": {
+        "arch_id": "c45c89194075",
+        "synthetic": true,
+        "n_conv_3x3": 2.0,
+        "depth_proxy": 1.0
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "fitness": 37.549,
+      "genome": {
+        "edges": [
+          "none",
+          "none",
+          "none",
+          "none",
+          "avg_pool_3x3",
+          "avg_pool_3x3"
+        ]
+      },
+      "behavior": [
+        0.0,
+        0.3333333333222222,
+        0.0,
+        0.33333333332777776,
+        0.6666666666555555
+      ],
+      "metadata": {
+        "arch_id": "b51f5d8b89fd",
+        "synthetic": true,
+        "n_conv_3x3": 0.0,
+        "depth_proxy": 1.0
+      }
+    }
+  ],
+  "stats": {
+    "total_evaluations": 2039,
+    "improvements": 173
+  }
+}

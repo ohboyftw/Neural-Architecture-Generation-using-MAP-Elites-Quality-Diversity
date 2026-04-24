@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "session": "nagme-v01-p2",
+  "workers": [
+    {
+      "id": "stream-f-examples",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-f-examples",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream F of IMPLEMENTATION_PLAN_LIBRARY_P2.md in an isolated git worktree at your current working directory. Your base includes Stream A (runners+CLI) and Stream D (archive bridge) work already merged into main. Read '## Stream F -- Examples'. Update examples/openmythos_search.py to use the P0 Evaluator API. Create examples/nb201_cached_demo.py, examples/router_hello_bridllm.py, examples/dspy_seeded_demo.py, examples/cli_demo.yaml, examples/README.md per plan. Each example must run end-to-end under 60s on CPU with `py examples/<name>.py`. Verify each by running it. Commit per-example with prefix 'feat(examples):' or 'docs(examples):'. Co-Authored-By trailer. Do NOT push, do NOT merge. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "4.00"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-f-examples",
+        "base": "main"
+      }
+    },
+    {
+      "id": "stream-g-docs",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-g-docs",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream G of IMPLEMENTATION_PLAN_LIBRARY_P2.md in an isolated git worktree at your current working directory. Your base includes Streams A (runners+CLI) and D (archive bridge) already merged into main. Read '## Stream G -- Docs site'. Create mkdocs.yml + docs/ tree (index.md, getting-started.md, concepts/{evaluators,grids-dense-vs-sparse,runners}.md, api/{core,mapelites,router,evaluators,runners,archive_bridge}.md). Update pyproject.toml with [project.optional-dependencies].docs adding mkdocs-material>=9 and mkdocstrings[python]>=0.24. Install docs deps locally (`pip install -e '.[docs]'`) then verify with `mkdocs build --strict` (must exit 0). Commit with prefix 'docs(site):' + Co-Authored-By trailer. Do NOT push, do NOT merge. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "3.00"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-g-docs",
+        "base": "main"
+      }
+    }
+  ]
+}

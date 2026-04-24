@@ -63,6 +63,10 @@ except ImportError:
 
 warnings.filterwarnings('ignore')
 
+# Module-level logger for visibility into latent failure modes that the
+# legacy code used to swallow with `except Exception: pass`. P1.1 fix.
+_legacy_logger = logging.getLogger("nagme.legacy")
+
 # =============================================================================
 # GLOBAL CONFIGURATION
 # =============================================================================
@@ -467,46 +471,72 @@ class ArchitectureSpec:
 # =============================================================================
 
 class AdaptiveChannelLayer(nn.Module):
-    """Dynamically adapts channel dimensions."""
-    
-    def __init__(self, target_channels: int):
+    """Adapts channel dimensions.
+
+    P1.1 fix: adapters created during forward() are NOT seen by an optimizer
+    constructed before the first forward pass — they stay at random init for
+    the entire training run, biasing search toward whichever cells avoid
+    the cross-paradigm shape mismatches that trigger this code path.
+
+    New behavior:
+      * Adapter parameters created at runtime are marked requires_grad=False
+        and a loud warning is logged. They produce deterministic random
+        projections rather than silently-untrained learnable layers.
+      * Pass `expected_inputs=[c1, c2, ...]` at __init__ to pre-register the
+        adapters you actually need (correct path).
+    """
+
+    def __init__(self, target_channels: int, expected_inputs: list[int] | None = None):
         super().__init__()
         self.target_channels = target_channels
         self.adapters = nn.ModuleDict()
-        
+        self._warned_keys: Set[str] = set()
+        for c in expected_inputs or []:
+            if c != target_channels:
+                self.adapters[f"adapt_{c}_{target_channels}_4d"] = nn.Conv2d(c, target_channels, 1)
+                self.adapters[f"adapt_{c}_{target_channels}_3d"] = nn.Linear(c, target_channels)
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        if x.dim() == 4:  # Conv: (B, C, H, W)
+        if x.dim() == 4:
             current_channels = x.shape[1]
-        elif x.dim() == 3:  # Sequence: (B, L, C)
+            suffix = "4d"
+        elif x.dim() == 3:
             current_channels = x.shape[2]
+            suffix = "3d"
         else:
             return x
-            
+
         if current_channels == self.target_channels:
             return x
-            
-        # Create adapter on the fly if needed
-        key = f"adapt_{current_channels}_{self.target_channels}"
+
+        key = f"adapt_{current_channels}_{self.target_channels}_{suffix}"
         if key not in self.adapters:
+            if key not in self._warned_keys:
+                _legacy_logger.warning(
+                    "AdaptiveChannelLayer: runtime adapter %s — outside any optimizer's "
+                    "param groups; freezing as random projection. Pass expected_inputs at "
+                    "__init__ for trainable adapters.", key,
+                )
+                self._warned_keys.add(key)
             if x.dim() == 4:
-                self.adapters[key] = nn.Conv2d(
-                    current_channels, self.target_channels, 1
-                ).to(x.device)
+                adapter = nn.Conv2d(current_channels, self.target_channels, 1).to(x.device)
             else:
-                self.adapters[key] = nn.Linear(
-                    current_channels, self.target_channels
-                ).to(x.device)
-                
+                adapter = nn.Linear(current_channels, self.target_channels).to(x.device)
+            for p in adapter.parameters():
+                p.requires_grad_(False)
+            self.adapters[key] = adapter
+
         return self.adapters[key](x)
 
 
 class ConvOperation(nn.Module):
     """Convolutional operation with various configurations."""
-    
-    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec):
+
+    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.spec = spec
-        
+
         # Main convolution
         self.conv = nn.Conv2d(
             in_channels, out_channels,
@@ -519,9 +549,9 @@ class ConvOperation(nn.Module):
         self.bn = nn.BatchNorm2d(out_channels)
         self.relu = nn.ReLU(inplace=True)
         self.dropout = nn.Dropout2d(spec.dropout)
-        
+
         # Channel adapter for input
-        self.input_adapter = AdaptiveChannelLayer(in_channels)
+        self.input_adapter = AdaptiveChannelLayer(in_channels, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Handle different input formats
@@ -549,10 +579,11 @@ class ConvOperation(nn.Module):
 class SepConvOperation(nn.Module):
     """Separable convolution operation."""
     
-    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec):
+    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.spec = spec
-        
+
         # Depthwise
         self.depthwise = nn.Conv2d(
             in_channels, in_channels,
@@ -564,13 +595,13 @@ class SepConvOperation(nn.Module):
             bias=False
         )
         self.bn1 = nn.BatchNorm2d(in_channels)
-        
+
         # Pointwise
         self.pointwise = nn.Conv2d(in_channels, out_channels, 1, bias=False)
         self.bn2 = nn.BatchNorm2d(out_channels)
         self.relu = nn.ReLU(inplace=True)
-        
-        self.input_adapter = AdaptiveChannelLayer(in_channels)
+
+        self.input_adapter = AdaptiveChannelLayer(in_channels, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() == 3:
@@ -595,11 +626,12 @@ class SepConvOperation(nn.Module):
 
 class DilConvOperation(nn.Module):
     """Dilated convolution operation."""
-    
-    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec):
+
+    def __init__(self, in_channels: int, out_channels: int, spec: OperationSpec,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.spec = spec
-        
+
         self.conv = nn.Conv2d(
             in_channels, out_channels,
             kernel_size=spec.kernel_size,
@@ -610,8 +642,8 @@ class DilConvOperation(nn.Module):
         )
         self.bn = nn.BatchNorm2d(out_channels)
         self.relu = nn.ReLU(inplace=True)
-        
-        self.input_adapter = AdaptiveChannelLayer(in_channels)
+
+        self.input_adapter = AdaptiveChannelLayer(in_channels, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() == 3:
@@ -633,24 +665,25 @@ class DilConvOperation(nn.Module):
 
 class TransformerOperation(nn.Module):
     """Self-attention transformer block."""
-    
-    def __init__(self, embed_dim: int, spec: OperationSpec):
+
+    def __init__(self, embed_dim: int, spec: OperationSpec,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.spec = spec
         self.embed_dim = embed_dim
-        
+
         # Ensure num_heads divides embed_dim
         num_heads = spec.num_heads
         while embed_dim % num_heads != 0 and num_heads > 1:
             num_heads -= 1
-        
+
         self.attention = nn.MultiheadAttention(
             embed_dim=embed_dim,
             num_heads=num_heads,
             dropout=spec.dropout,
             batch_first=True
         )
-        
+
         self.ffn = nn.Sequential(
             nn.Linear(embed_dim, spec.hidden_dim),
             nn.GELU(),
@@ -658,11 +691,11 @@ class TransformerOperation(nn.Module):
             nn.Linear(spec.hidden_dim, embed_dim),
             nn.Dropout(spec.dropout)
         )
-        
+
         self.norm1 = nn.LayerNorm(embed_dim)
         self.norm2 = nn.LayerNorm(embed_dim)
-        
-        self.input_adapter = AdaptiveChannelLayer(embed_dim)
+
+        self.input_adapter = AdaptiveChannelLayer(embed_dim, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # Convert from (B, C, H, W) to (B, L, C) if needed
@@ -692,13 +725,14 @@ class TransformerOperation(nn.Module):
 
 class RecurrentOperation(nn.Module):
     """Recurrent (LSTM/GRU) operation."""
-    
-    def __init__(self, input_dim: int, hidden_dim: int, spec: OperationSpec):
+
+    def __init__(self, input_dim: int, hidden_dim: int, spec: OperationSpec,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.spec = spec
         self.input_dim = input_dim
         self.hidden_dim = hidden_dim
-        
+
         self.rnn = nn.LSTM(
             input_size=input_dim,
             hidden_size=hidden_dim,
@@ -707,12 +741,12 @@ class RecurrentOperation(nn.Module):
             bidirectional=True,
             dropout=spec.dropout if spec.dropout > 0 else 0
         )
-        
+
         # Project back to input dimension
         self.projection = nn.Linear(hidden_dim * 2, input_dim)
         self.norm = nn.LayerNorm(input_dim)
-        
-        self.input_adapter = AdaptiveChannelLayer(input_dim)
+
+        self.input_adapter = AdaptiveChannelLayer(input_dim, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         original_shape = x.shape
@@ -742,11 +776,11 @@ class RecurrentOperation(nn.Module):
 
 class IdentityOperation(nn.Module):
     """Identity operation with optional channel adaptation."""
-    
-    def __init__(self, channels: int):
+
+    def __init__(self, channels: int, expected_inputs: list[int] | None = None):
         super().__init__()
         self.channels = channels
-        self.adapter = AdaptiveChannelLayer(channels)
+        self.adapter = AdaptiveChannelLayer(channels, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() == 4 and x.shape[1] != self.channels:
@@ -769,17 +803,18 @@ class ZeroOperation(nn.Module):
 
 class PoolingOperation(nn.Module):
     """Pooling operation (max or average)."""
-    
-    def __init__(self, channels: int, pool_type: str = 'max', kernel_size: int = 3):
+
+    def __init__(self, channels: int, pool_type: str = 'max', kernel_size: int = 3,
+                 expected_inputs: list[int] | None = None):
         super().__init__()
         self.channels = channels
-        
+
         if pool_type == 'max':
             self.pool = nn.MaxPool2d(kernel_size, stride=1, padding=kernel_size // 2)
         else:
             self.pool = nn.AvgPool2d(kernel_size, stride=1, padding=kernel_size // 2)
-            
-        self.adapter = AdaptiveChannelLayer(channels)
+
+        self.adapter = AdaptiveChannelLayer(channels, expected_inputs=expected_inputs)
         
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         if x.dim() == 3:
@@ -796,22 +831,31 @@ class PoolingOperation(nn.Module):
         return self.pool(x)
 
 
-def create_operation(op_spec: OperationSpec, in_channels: int, out_channels: int) -> nn.Module:
-    """Factory function to create operations."""
+def create_operation(op_spec: OperationSpec, in_channels: int, out_channels: int,
+                     expected_inputs: list[int] | None = None) -> nn.Module:
+    """Factory function to create operations.
+
+    `expected_inputs` is forwarded to the op's AdaptiveChannelLayer so
+    callers that know the candidate upstream channel counts can
+    pre-register trainable adapters (P1.1 functional path).
+    """
     if op_spec.op_type == OperationType.CONV:
-        return ConvOperation(in_channels, out_channels, op_spec)
+        return ConvOperation(in_channels, out_channels, op_spec,
+                             expected_inputs=expected_inputs)
     elif op_spec.op_type == OperationType.TRANSFORMER:
-        return TransformerOperation(out_channels, op_spec)
+        return TransformerOperation(out_channels, op_spec,
+                                    expected_inputs=expected_inputs)
     elif op_spec.op_type == OperationType.RECURRENT:
-        return RecurrentOperation(in_channels, out_channels, op_spec)
+        return RecurrentOperation(in_channels, out_channels, op_spec,
+                                  expected_inputs=expected_inputs)
     elif op_spec.op_type == OperationType.IDENTITY:
-        return IdentityOperation(out_channels)
+        return IdentityOperation(out_channels, expected_inputs=expected_inputs)
     elif op_spec.op_type == OperationType.ZERO:
         return ZeroOperation(out_channels)
     elif op_spec.op_type == OperationType.POOLING:
-        return PoolingOperation(out_channels)
+        return PoolingOperation(out_channels, expected_inputs=expected_inputs)
     else:
-        return IdentityOperation(out_channels)
+        return IdentityOperation(out_channels, expected_inputs=expected_inputs)
 
 
 # =============================================================================
@@ -956,9 +1000,12 @@ class DARTSCell(nn.Module):
                             try:
                                 op_out = op(node_outputs[src_node])
                                 mixed_op = mixed_op + weights[edge_idx, op_idx] * op_out
-                            except Exception:
-                                pass
-                                
+                            except Exception as exc:  # P1.1: log instead of swallow
+                                _legacy_logger.warning(
+                                    "DARTSCell op %s edge %s failed: %s",
+                                    type(op).__name__, edge_key, exc,
+                                )
+
                         if isinstance(mixed_op, torch.Tensor):
                             inputs.append(mixed_op)
                             
@@ -1030,21 +1077,23 @@ class HybridCell(nn.Module):
                         weight = torch.sigmoid(self.edge_weights[edge_key])
                         try:
                             op_out = self.edge_ops[edge_key](node_outputs[src_node])
-                            # Ensure shape compatibility
+                            # P1.1: never create a fresh nn.Conv2d in forward — its
+                            # weights would be re-randomized every batch and never
+                            # train. If shapes mismatch, skip this input + warn.
                             if op_out.shape == node_outputs[src_node].shape:
                                 inputs.append(weight * op_out)
                             else:
-                                # Adapt shape
-                                if op_out.dim() == 4 and node_outputs[src_node].dim() == 4:
-                                    if op_out.shape[1] != node_outputs[src_node].shape[1]:
-                                        adapter = nn.Conv2d(
-                                            op_out.shape[1], 
-                                            node_outputs[src_node].shape[1], 1
-                                        ).to(op_out.device)
-                                        op_out = adapter(op_out)
-                                inputs.append(weight * op_out)
-                        except Exception:
-                            pass
+                                _legacy_logger.warning(
+                                    "HybridCell edge %s: shape mismatch op_out=%s vs "
+                                    "expected=%s — input skipped (was silently adapted "
+                                    "by a fresh per-forward Conv2d in legacy code).",
+                                    edge_key, tuple(op_out.shape),
+                                    tuple(node_outputs[src_node].shape),
+                                )
+                        except Exception as exc:
+                            _legacy_logger.warning(
+                                "HybridCell edge %s op failed: %s", edge_key, exc,
+                            )
                             
             if inputs:
                 node_outputs[node_id] = sum(inputs)
@@ -1143,13 +1192,15 @@ class NASNetwork(nn.Module):
             x = F.pad(x, (0, h * w - c))
             x = x.view(b, 1, h, w)
             
-        # Process through cells
-        for cell in self.cells:
+        # Process through cells. P1.1: log skipped cells so search bias is visible.
+        for i, cell in enumerate(self.cells):
             try:
                 x = cell(x)
-            except Exception as e:
-                # Skip problematic cells
-                pass
+            except Exception as exc:
+                _legacy_logger.warning(
+                    "NASNetwork: cell %d (%s) failed and was skipped: %s",
+                    i, type(cell).__name__, exc,
+                )
                 
         # Global pool and classify
         if x.dim() == 4:

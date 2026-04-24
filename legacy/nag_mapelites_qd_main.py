@@ -371,17 +371,21 @@ class GridSearchBaseline:
         }
 
 
-class DARTSGradientBaseline:
+class _RemovedDARTSGradientBaseline:
+    """REMOVED in P1.2 (2026-04-19).
+
+    The original DARTSGradientBaseline built a supernet whose forward pass
+    used a single OperationType.CONV per edge — `op_choices`/`alpha` were
+    declared but never wired into the forward path. Alpha received gradient
+    updates via a regularizer term, but those gradients were not signal about
+    architecture quality (they came from a pure-conv network's loss). The
+    "derived" architecture was alpha-argmax over a relaxation that was never
+    actually used. Reported numbers from this baseline were meaningless.
+
+    Re-implementation requires building a real mixed-op cell whose forward
+    sums softmax(alpha) * op(x) over all op_choices. Track in P3 if needed.
     """
-    DARTS-like Gradient-Based One-Shot NAS Baseline.
-    
-    Creates a supernet with architecture weights (alpha) and optimizes:
-    - Network weights via standard backprop on training data
-    - Architecture weights via gradient descent on validation data
-    
-    This is a simplified version of DARTS (Differentiable Architecture Search).
-    """
-    
+
     def __init__(
         self,
         evaluator: ArchitectureEvaluator,
@@ -1458,16 +1462,13 @@ class NAGMEQDPipeline:
             self.logger.error(f"  Grid Search failed: {e}")
             baseline_results['grid_search'] = {'best_fitness': 0.0, 'error': str(e)}
         
-        # 4. DARTS Gradient-Based
-        self.logger.info("\n[4/6] DARTS Gradient-Based (One-Shot NAS)...")
-        try:
-            darts_baseline = DARTSGradientBaseline(self.evaluator, logger=self.logger)
-            darts_results = darts_baseline.run(min(num_iterations // 2, 50), eval_mode)
-            baseline_results['darts_gradient'] = darts_results
-            self.logger.info(f"  Best: {darts_results['best_fitness']:.4f}")
-        except Exception as e:
-            self.logger.error(f"  DARTS failed: {e}")
-            baseline_results['darts_gradient'] = {'best_fitness': 0.0, 'error': str(e)}
+        # 4. DARTS Gradient-Based — REMOVED in P1.2 (broken; see _RemovedDARTSGradientBaseline docstring)
+        self.logger.info("\n[4/6] DARTS Gradient-Based — SKIPPED (removed in P1.2; original implementation was broken)")
+        baseline_results['darts_gradient'] = {
+            'best_fitness': 0.0,
+            'error': 'baseline removed: supernet forward never wired alpha into op_choices',
+            'status': 'removed_in_p1.2',
+        }
         
         # 5. Local Search (Hill-Climbing)
         self.logger.info("\n[5/6] Local Search (Hill-Climbing)...")

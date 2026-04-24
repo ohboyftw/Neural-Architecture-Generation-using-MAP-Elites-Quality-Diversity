@@ -1,0 +1,344 @@
+{
+  "specs": [
+    {
+      "name": "moe_sparsity",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "n_experts_per_tok / n_experts",
+      "description": "Fraction of total experts activated per token (MoE routing sparsity)",
+      "params": {
+        "lo": 0,
+        "hi": 1
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "loop_depth",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "max_loop_iters",
+      "description": "Recurrent loop iteration count T (depth of recurrence)",
+      "params": {
+        "lo": 4,
+        "hi": 32
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "lora_rank",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "lora_rank",
+      "description": "Rank of per-loop depth-wise LoRA adapter",
+      "params": {
+        "lo": 4,
+        "hi": 32
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "attn_is_mla",
+      "operator": "binary_eq",
+      "field_path": null,
+      "expression": "attn_type",
+      "description": "Whether using Multi-Latent Attention (vs Grouped Query Attention)",
+      "params": {
+        "target": "mla"
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "name": "expert_dim",
+      "operator": "normalize",
+      "field_path": null,
+      "expression": "expert_dim",
+      "description": "Hidden dimension inside each fine-grained expert FFN",
+      "params": {
+        "lo": 128,
+        "hi": 1024
+      },
+      "justification": "",
+      "bounds": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "samples_used": [
+    {
+      "prelude_layers": 7,
+      "coda_layers": 1,
+      "max_loop_iters": 17,
+      "n_experts": 32,
+      "n_experts_per_tok": 4,
+      "expert_dim": 1024,
+      "lora_rank": 16,
+      "n_shared_experts": 7,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 4,
+      "coda_layers": 3,
+      "max_loop_iters": 19,
+      "n_experts": 64,
+      "n_experts_per_tok": 2,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 8,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 2,
+      "coda_layers": 2,
+      "max_loop_iters": 22,
+      "n_experts": 16,
+      "n_experts_per_tok": 4,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 6,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 4,
+      "coda_layers": 8,
+      "max_loop_iters": 29,
+      "n_experts": 64,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 4,
+      "n_shared_experts": 1,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 8,
+      "coda_layers": 6,
+      "max_loop_iters": 16,
+      "n_experts": 4,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 8,
+      "n_shared_experts": 3,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 8,
+      "coda_layers": 2,
+      "max_loop_iters": 6,
+      "n_experts": 8,
+      "n_experts_per_tok": 3,
+      "expert_dim": 1024,
+      "lora_rank": 4,
+      "n_shared_experts": 4,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 4,
+      "max_loop_iters": 19,
+      "n_experts": 4,
+      "n_experts_per_tok": 4,
+      "expert_dim": 128,
+      "lora_rank": 32,
+      "n_shared_experts": 5,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 3,
+      "coda_layers": 4,
+      "max_loop_iters": 12,
+      "n_experts": 16,
+      "n_experts_per_tok": 1,
+      "expert_dim": 512,
+      "lora_rank": 32,
+      "n_shared_experts": 1,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 3,
+      "coda_layers": 1,
+      "max_loop_iters": 6,
+      "n_experts": 8,
+      "n_experts_per_tok": 4,
+      "expert_dim": 512,
+      "lora_rank": 8,
+      "n_shared_experts": 3,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 5,
+      "coda_layers": 8,
+      "max_loop_iters": 32,
+      "n_experts": 64,
+      "n_experts_per_tok": 3,
+      "expert_dim": 128,
+      "lora_rank": 16,
+      "n_shared_experts": 1,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 4,
+      "max_loop_iters": 16,
+      "n_experts": 64,
+      "n_experts_per_tok": 1,
+      "expert_dim": 512,
+      "lora_rank": 4,
+      "n_shared_experts": 3,
+      "attn_type": "gqa",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    },
+    {
+      "prelude_layers": 6,
+      "coda_layers": 7,
+      "max_loop_iters": 4,
+      "n_experts": 8,
+      "n_experts_per_tok": 1,
+      "expert_dim": 256,
+      "lora_rank": 8,
+      "n_shared_experts": 0,
+      "attn_type": "mla",
+      "locked": {
+        "vocab_size": 1024,
+        "dim": 64,
+        "n_heads": 4,
+        "n_kv_heads": 2,
+        "max_seq_len": 128
+      }
+    }
+  ],
+  "correlation_matrix": [
+    [
+      0.9999999999999998,
+      -0.19759705637355637,
+      0.24445847539491855,
+      0.3201242805829218,
+      -0.13793247484586993
+    ],
+    [
+      -0.19759705637355637,
+      1.0000000000000002,
+      0.14577706981373062,
+      -0.2529903086328818,
+      -0.5048701334680487
+    ],
+    [
+      0.24445847539491855,
+      0.14577706981373062,
+      1.0,
+      0.49509244319450896,
+      -0.16609891482685163
+    ],
+    [
+      0.3201242805829218,
+      -0.2529903086328818,
+      0.49509244319450896,
+      1.0,
+      -0.3977961264790775
+    ],
+    [
+      -0.13793247484586993,
+      -0.5048701334680487,
+      -0.16609891482685163,
+      -0.3977961264790775,
+      1.0
+    ]
+  ],
+  "max_off_diagonal_abs_r": 0.5048701334680487,
+  "n_real_composite_expressions": 1,
+  "n_binary_eq_escapes": 1,
+  "n_dimensions": 5,
+  "elapsed_seconds": 106.25402021408081,
+  "prompt_variant": "v3_strict_composite_only"
+}

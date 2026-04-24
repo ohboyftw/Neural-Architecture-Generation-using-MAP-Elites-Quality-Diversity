@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Env
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# NAGME outputs
+nag_mapelites_output/
+nag_mapelites_checkpoints/
+nag_mapelites_logs/
+data/
+*.pth
+*.ckpt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Tool caches (code-graph, beacon)
+.codegraph/
+.beacon/
+
+# Local scratch artifacts
+experiments_open_mythos_main.py.txt
+
+# Orchestrate runtime state
+orchestrate/.orchestration/
+
+# mkdocs build output
+site/
+
+# Examples output
+examples/output/

@@ -1,0 +1,204 @@
+{
+  "version": "1",
+  "behavior_dims": 4,
+  "resolution": 4,
+  "behavior_bounds": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "genome_cls": "nagme.integrations.scaffold_search.ScaffoldGenome",
+  "elites": [
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 1.2,
+        "sub_lm": "qwen3-coder-plus",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        0.0,
+        0.7999999999999999,
+        0.3333333333333333,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "94d4ccd169cb",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        1
+      ],
+      "fitness": 0.7142857142857143,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 1.2,
+        "sub_lm": "qwen3-coder-plus",
+        "system_prompt_id": 3
+      },
+      "behavior": [
+        0.0,
+        0.7999999999999999,
+        0.3333333333333333,
+        0.6
+      ],
+      "metadata": {
+        "solve_rate": 0.7142857142857143,
+        "n_problems": 7,
+        "arch_id": "82a6a827e20e",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        1,
+        0
+      ],
+      "fitness": 0.8571428571428571,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 1.2,
+        "sub_lm": "qwen3-coder-plus",
+        "system_prompt_id": 1
+      },
+      "behavior": [
+        0.0,
+        0.7999999999999999,
+        0.3333333333333333,
+        0.2
+      ],
+      "metadata": {
+        "solve_rate": 0.8571428571428571,
+        "n_problems": 7,
+        "arch_id": "412aa7dab3bc",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        3,
+        1,
+        2
+      ],
+      "fitness": 0.2857142857142857,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 1.5,
+        "sub_lm": "qwen3-coder-plus",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        0.0,
+        1.0,
+        0.3333333333333333,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.2857142857142857,
+        "n_problems": 7,
+        "arch_id": "5beb67939a12",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    },
+    {
+      "cell_idx": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "fitness": 0.0,
+      "genome": {
+        "scaffold_type": "cot_verify",
+        "temperature": 1.2,
+        "sub_lm": "qwen3-coder-plus",
+        "system_prompt_id": 4
+      },
+      "behavior": [
+        0.5,
+        0.7999999999999999,
+        0.3333333333333333,
+        0.8
+      ],
+      "metadata": {
+        "solve_rate": 0.0,
+        "n_problems": 7,
+        "arch_id": "6ca24cec49d5",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "cot_verify",
+        "expected_calls": 14
+      }
+    },
+    {
+      "cell_idx": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "fitness": 0.7142857142857143,
+      "genome": {
+        "scaffold_type": "direct",
+        "temperature": 1.2,
+        "sub_lm": "kimi-k2.5",
+        "system_prompt_id": 3
+      },
+      "behavior": [
+        0.0,
+        0.7999999999999999,
+        1.0,
+        0.6
+      ],
+      "metadata": {
+        "solve_rate": 0.7142857142857143,
+        "n_problems": 7,
+        "arch_id": "d482289bb29a",
+        "benchmark": "longcot_demo",
+        "scaffold_type": "direct",
+        "expected_calls": 7
+      }
+    }
+  ],
+  "stats": {
+    "total_evaluations": 7,
+    "improvements": 6
+  }
+}

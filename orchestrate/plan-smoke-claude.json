@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "session": "nagme-smoke",
+  "workers": [
+    {
+      "id": "smoke-e-ci",
+      "cwd": "D:/Home/NAGME/worktrees-v01/smoke-e-ci",
+      "command": [
+        "claude", "-p",
+        "Smoke test: you are in an isolated git worktree. Create .github/workflows/ci.yml with the exact content in IMPLEMENTATION_PLAN_LIBRARY_P2.md Stream E section (matrix test on py 3.10/3.11/3.12 + ubuntu-latest/windows-latest, ruff lint + format check, pytest, wheel build). Validate YAML locally (`py -c 'import yaml; yaml.safe_load(open(\".github/workflows/ci.yml\"))'`). Commit with prefix 'ci:' + 1-line summary + 'Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>' trailer. Do NOT push, do NOT merge. Before exit, `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "0.75"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "smoke-e-ci",
+        "base": "main"
+      }
+    }
+  ]
+}
