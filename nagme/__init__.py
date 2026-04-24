@@ -11,6 +11,7 @@ from nagme.core import (
     Mutator,
     as_fitness_fn,
 )
+from nagme.archive_bridge import grid_to_sparse, sparse_to_grid
 from nagme.mapelites import Grid, Searcher
 
 __all__ = [
@@ -25,6 +26,8 @@ __all__ = [
     "Mutator",
     "Searcher",
     "as_fitness_fn",
+    "grid_to_sparse",
+    "sparse_to_grid",
 ]
 
 __version__ = "0.1.0-p0"
