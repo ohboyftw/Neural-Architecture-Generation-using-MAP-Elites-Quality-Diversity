@@ -79,6 +79,25 @@ transformer_ratio, recurrent_ratio, connectivity). The original "32D" claim was
 aspirational — never implemented. The new `nagme/` engine is generic over
 behavior dimensionality; integrations declare their own.
 
+## Evaluators
+
+Fitness is produced by an `Evaluator`: a stateful object with `setup()`,
+`evaluate(genome)`, and `teardown()` lifecycle hooks. Three built-ins ship
+with NAGME:
+
+- `SyntheticFitness` — deterministic pseudo-fitness from a seed, for tests
+  and sanity runs.
+- `CachedFitness` — dict-lookup fitness. `CachedFitness.from_nb201(api)`
+  wraps NATS-Bench.
+- `SpectralProxyFitness` — short-training spectral-norm proxy for neural
+  architectures (requires `nagme[vision]` for torch).
+
+Use with `EvaluatorContext` to get deterministic setup/teardown around a
+`Searcher.run(...)` call.
+
+Plain `FitnessFn` closures still work; lift them with `FunctionEvaluator(fn)`
+if you want uniform typing.
+
 ---
 
 ## Quickstart (Google Colab)
