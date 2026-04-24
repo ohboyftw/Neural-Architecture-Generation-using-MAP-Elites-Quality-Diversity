@@ -52,11 +52,12 @@ nag-meqd/
 ├── .gitignore
 ├── DESIGN.md                               # Library refactor + integration design
 │
-├── NAG_MEQD_Complete_SelfContained.ipynb   ← start here for the legacy notebook
-│
-├── nag_mapelites_qd.py                     # Legacy: architecture specs, cells, operations
-├── nag_mapelites_qd_part2.py               # Legacy: evaluator, mutator, MAP-Elites
-├── nag_mapelites_qd_main.py                # Legacy: pipeline orchestration + baselines
+├── legacy/                                 # Frozen reproduction scripts (not public API)
+│   ├── README.md
+│   ├── NAG_MEQD_Complete_SelfContained.ipynb   ← start here for the legacy notebook
+│   ├── nag_mapelites_qd.py                 # Legacy: architecture specs, cells, operations
+│   ├── nag_mapelites_qd_part2.py           # Legacy: evaluator, mutator, MAP-Elites
+│   └── nag_mapelites_qd_main.py            # Legacy: pipeline orchestration + baselines
 │
 ├── nagme/                                  # Reusable MAP-Elites engine
 │   ├── core.py                             # Genome, Mutator, FitnessResult protocols
@@ -104,7 +105,7 @@ if you want uniform typing.
 
 The recommended way to run this is via the included Colab notebook, which handles setup, Google Drive checkpointing, and result downloads automatically.
 
-1. Upload `NAG_MEQD_Complete_SelfContained.ipynb` to Google Colab
+1. Upload `legacy/NAG_MEQD_Complete_SelfContained.ipynb` to Google Colab
 2. Run the setup cell (installs dependencies)
 3. Configure iterations, eval mode, and dataset in the config cell
 4. Run
@@ -124,7 +125,7 @@ pip install -e .
 pip install -r requirements.txt
 
 # Run legacy pipeline
-python nag_mapelites_qd_main.py --version v1 --quick
+python legacy/nag_mapelites_qd_main.py --version v1 --quick
 
 # Run new OpenMythos search demo
 # Pin to a known-good OpenMythos commit before running:
