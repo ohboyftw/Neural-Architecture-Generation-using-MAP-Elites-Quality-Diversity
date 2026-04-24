@@ -35,7 +35,7 @@ Experiment run: 20 MAP-Elites iterations, zero-shot evaluation mode, CIFAR-10
 
 Archive: 24 elites discovered, QD score 11.99, max fitness 0.612
 
-> **Note:** Results likely reflect basic CNN structure and training hyperparameters more than the NAS components — this was caused by silent shape-mismatch swallowing and an `AdaptiveChannelLayer` that created untrained adapters at runtime. P1.1 (2026-04-19) makes these failure modes visible (logged warning + explicit `requires_grad=False`) and exposes an `expected_inputs=` constructor path on `AdaptiveChannelLayer`; wiring that path through the 7 legacy operation classes is tracked for a follow-up. See `DESIGN.md` for the refactor in progress.
+> **Note:** Results likely reflect basic CNN structure and training hyperparameters more than the NAS components — this was caused by silent shape-mismatch swallowing and an `AdaptiveChannelLayer` that created untrained adapters at runtime. P1.1 (2026-04-19) makes the runtime failure mode visible (logged warning + explicit `requires_grad=False`) and wires an `expected_inputs=` constructor path through every operation class (`ConvOperation`, `SepConvOperation`, `DilConvOperation`, `TransformerOperation`, `RecurrentOperation`, `IdentityOperation`, `PoolingOperation`) and the `create_operation` factory. Callers that know the candidate upstream channel counts now get trainable pre-registered adapters; callers that don't fall back to the loud runtime path. See `DESIGN.md` for the refactor in progress.
 
 Experiment data and trained weights are available on [Hugging Face](https://huggingface.co/datasets/Nozomi1856/NAG-MEQD-Experiment-Data).
 
