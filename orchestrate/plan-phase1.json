@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "session": "nagme-v01-p1",
+  "workers": [
+    {
+      "id": "stream-a-runners-cli",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-a-runners-cli",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream A of IMPLEMENTATION_PLAN_LIBRARY_P1.md in an isolated git worktree at your current working directory. Read that plan's '## Stream A' section in full and execute P1.1 Runners then P1.2 CLI sequentially. File scope: create nagme/runners/*.py, nagme/cli.py, nagme/__main__.py, nagme/configs/*, tests/test_runners.py, tests/test_cli.py, tests/fixtures/tiny_run.yaml; modify nagme/mapelites.py (add optional runner kwarg to Searcher), nagme/__init__.py (exports), pyproject.toml (click+pyyaml deps + [project.scripts] nagme entry). Do NOT touch nagme/core.py, nagme/evaluators/*, nagme/router/*, nagme/integrations/*, legacy/, or any file outside scope. TDD: failing test -> impl -> `PYTHONIOENCODING=utf-8 py -m pytest tests/ -q` all green -> commit. Conventional commit prefix (feat/fix/test/docs/chore) + short scope + 1-line summary + 'Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>' trailer. Do NOT push, do NOT merge, stay on the stream-a-runners-cli branch. Before exit, run `git log --oneline` and print the output.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "3.00"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-a-runners-cli",
+        "base": "main"
+      }
+    },
+    {
+      "id": "stream-b-lm-tests",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-b-lm-tests",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream B of IMPLEMENTATION_PLAN_LIBRARY_P1.md in an isolated git worktree at your current working directory. Read that plan's '## Stream B' section. Scope: pure test additions (no production code changes). Create tests/fixtures/__init__.py, tests/fixtures/fake_lm.py, tests/test_dspy_mutator.py, tests/test_dspy_seeder.py, tests/test_dspy_behavior_discovery.py, tests/test_lm_budget.py, tests/test_lm_config.py, tests/test_longcot_loader.py. Use the FakeLM pattern from the plan -- no real LM calls in any test. Do NOT modify any file in nagme/, legacy/, or outside tests/. TDD per test module: write tests, verify all pass via `PYTHONIOENCODING=utf-8 py -m pytest tests/ -q`, commit. Conventional prefix 'test(integrations):' + Co-Authored-By trailer. Do NOT push, do NOT merge, stay on the stream-b-lm-tests branch. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "2.00"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-b-lm-tests",
+        "base": "main"
+      }
+    },
+    {
+      "id": "stream-c-legacy",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-c-legacy",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream C of IMPLEMENTATION_PLAN_LIBRARY_P2.md in an isolated git worktree at your current working directory. Read '## Stream C -- Legacy cleanup'. Scope: move the 4 legacy files into legacy/ subfolder and update imports. Use `git mv` (preserves blame). Create legacy/__init__.py and legacy/README.md per plan. Update tests/conftest.py path setup and nagme/integrations/nagme_native.py imports. Update README.md File Structure section. Verify: `PYTHONIOENCODING=utf-8 py -m pytest tests/ -q` still passes with no regression. Do NOT touch anything else. Single commit with prefix 'refactor(legacy):'. Co-Authored-By trailer. Do NOT push, do NOT merge. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "1.50"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-c-legacy",
+        "base": "main"
+      }
+    },
+    {
+      "id": "stream-d-archive-bridge",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-d-archive-bridge",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream D of IMPLEMENTATION_PLAN_LIBRARY_P2.md in an isolated git worktree at your current working directory. Read '## Stream D -- Archive format bridge'. Create nagme/archive_bridge.py with grid_to_sparse + sparse_to_grid functions per the plan's public API spec. Create tests/test_archive_bridge.py with 4 acceptance tests (roundtrip elite count, best-fitness preservation, Pareto collision handling, empty archive). Modify nagme/__init__.py to export grid_to_sparse, sparse_to_grid. Do NOT touch other files. TDD: failing test -> impl -> `PYTHONIOENCODING=utf-8 py -m pytest tests/ -q` all green -> commit. Prefix 'feat(archive):' + Co-Authored-By trailer. Do NOT push, do NOT merge. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "1.50"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-d-archive-bridge",
+        "base": "main"
+      }
+    },
+    {
+      "id": "stream-e-ci",
+      "cwd": "D:/Home/NAGME/worktrees-v01/stream-e-ci",
+      "command": [
+        "claude", "-p",
+        "You are executing Stream E of IMPLEMENTATION_PLAN_LIBRARY_P2.md in an isolated git worktree at your current working directory. Read '## Stream E -- CI workflow'. Create .github/workflows/ci.yml with the exact content in the plan (matrix test on py 3.10/3.11/3.12 + ubuntu-latest/windows-latest, ruff lint + format check, pytest, wheel build artifact upload). Validate YAML syntax locally (e.g. `py -c 'import yaml; yaml.safe_load(open(\".github/workflows/ci.yml\"))'`). Do NOT touch any other file. Single commit with prefix 'ci:'. Co-Authored-By trailer. Do NOT push, do NOT merge. Before exit: `git log --oneline` to stdout.",
+        "--dangerously-skip-permissions",
+        "--max-budget-usd", "0.75"
+      ],
+      "depends_on": [],
+      "worktree": {
+        "repo": "D:/Home/NAGME/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity",
+        "branch": "stream-e-ci",
+        "base": "main"
+      }
+    }
+  ]
+}
