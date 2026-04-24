@@ -34,4 +34,4 @@ __all__ = [
     "sparse_to_grid",
 ]
 
-__version__ = "0.1.0-p0"
+__version__ = "0.1.0"
