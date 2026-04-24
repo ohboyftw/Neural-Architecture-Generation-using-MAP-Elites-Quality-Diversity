@@ -43,3 +43,6 @@ Thumbs.db
 
 # Local scratch artifacts
 experiments_open_mythos_main.py.txt
+
+# Examples output
+examples/output/
