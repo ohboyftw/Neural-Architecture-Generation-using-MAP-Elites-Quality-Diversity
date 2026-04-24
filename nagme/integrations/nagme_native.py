@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 from nagme.core import FitnessResult
 
 if TYPE_CHECKING:
-    from nag_mapelites_qd import ArchitectureSpec  # legacy
+    from legacy.nag_mapelites_qd import ArchitectureSpec  # legacy
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 # We re-export it under a clearer name for users.
 
 def get_arch_spec_class() -> "type[ArchitectureSpec]":
-    from nag_mapelites_qd import ArchitectureSpec
+    from legacy.nag_mapelites_qd import ArchitectureSpec
     return ArchitectureSpec
 
 
@@ -39,7 +39,7 @@ class LegacyMutator:
     """Adapts legacy SmartMutator to nagme.core.Mutator protocol."""
 
     def __init__(self):
-        from nag_mapelites_qd_part2 import SmartMutator
+        from legacy.nag_mapelites_qd_part2 import SmartMutator
         self._inner = SmartMutator()
 
     def mutate(self, genome: "ArchitectureSpec") -> "ArchitectureSpec":
@@ -70,8 +70,8 @@ class LegacyFitnessFn:
     def __init__(self, mode: str = "zero_shot", **evaluator_kwargs):
         if mode not in {"minimal", "zero_shot", "full"}:
             raise ValueError(f"unknown mode {mode}")
-        from nag_mapelites_qd import DatasetManager
-        from nag_mapelites_qd_part2 import ArchitectureEvaluator
+        from legacy.nag_mapelites_qd import DatasetManager
+        from legacy.nag_mapelites_qd_part2 import ArchitectureEvaluator
 
         dataset_manager = DatasetManager(batch_size=evaluator_kwargs.pop("batch_size", 32))
         self._evaluator = ArchitectureEvaluator(dataset_manager, **evaluator_kwargs)
@@ -100,7 +100,7 @@ def random_legacy_genome() -> "ArchitectureSpec":
     """Sample a random legacy ArchitectureSpec (mirrors MAPElitesOptimizer.generate_random_architecture)."""
     import random as _random
 
-    from nag_mapelites_qd import (
+    from legacy.nag_mapelites_qd import (
         ArchitectureSpec, CellType, EdgeSpec, OperationSpec, OperationType, CONFIG,
     )
     cell_type = _random.choice(list(CellType))
@@ -144,7 +144,7 @@ class DSPyArchSpecGenerator:
         except ImportError as exc:
             raise ImportError("dspy not installed; pip install dspy-ai") from exc
 
-        from nag_mapelites_qd import (
+        from legacy.nag_mapelites_qd import (
             ArchitectureSpec, CellType, EdgeSpec, OperationSpec, OperationType,
         )
         self._ArchitectureSpec = ArchitectureSpec
