@@ -1,0 +1,12 @@
+search_space: scaffold
+evaluator: synthetic
+evaluator_args:
+  seed: 7
+grid:
+  behavior_dims: 4
+  resolution: 3
+runner: serial
+num_iterations: 10
+seed_count: 3
+log_every: 5
+output_dir: __OUTPUT_DIR__

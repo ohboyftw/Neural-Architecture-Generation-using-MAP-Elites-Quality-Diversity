@@ -13,12 +13,19 @@ authors = [{ name = "Pratheeksha Aravind" }]
 dependencies = [
     "torch>=2.1",
     "numpy>=1.24",
+    "click>=8",
+    "pyyaml>=6",
+    "pydantic>=2",
 ]
 
 [project.optional-dependencies]
 vision = ["torchvision>=0.16", "tqdm>=4.65"]
 openmythos = []  # consumer must install OpenMythos separately (not on PyPI)
+modal = ["modal>=0.60"]
 dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.scripts]
+nagme = "nagme.cli:main"
 
 [project.urls]
 Repository = "https://github.com/Nozomi1856/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity"

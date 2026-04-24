@@ -13,6 +13,7 @@ from nagme.core import (
 )
 from nagme.archive_bridge import grid_to_sparse, sparse_to_grid
 from nagme.mapelites import Grid, Searcher
+from nagme.runners import ProcessPoolRunner, Runner, SerialRunner
 
 __all__ = [
     "BehaviorFn",
@@ -24,7 +25,10 @@ __all__ = [
     "Genome",
     "Grid",
     "Mutator",
+    "ProcessPoolRunner",
+    "Runner",
     "Searcher",
+    "SerialRunner",
     "as_fitness_fn",
     "grid_to_sparse",
     "sparse_to_grid",
