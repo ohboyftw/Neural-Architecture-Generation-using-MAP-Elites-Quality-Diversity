@@ -23,6 +23,7 @@ vision = ["torchvision>=0.16", "tqdm>=4.65"]
 openmythos = []  # consumer must install OpenMythos separately (not on PyPI)
 modal = ["modal>=0.60"]
 dev = ["pytest>=7", "ruff>=0.5"]
+docs = ["mkdocs-material>=9", "mkdocstrings[python]>=0.24"]
 
 [project.scripts]
 nagme = "nagme.cli:main"
