@@ -1,0 +1,3 @@
+# `nagme.core`
+
+::: nagme.core

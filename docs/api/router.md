@@ -1,0 +1,3 @@
+# `nagme.router`
+
+::: nagme.router

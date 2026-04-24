@@ -43,3 +43,6 @@ Thumbs.db
 
 # Local scratch artifacts
 experiments_open_mythos_main.py.txt
+
+# mkdocs build output
+site/
