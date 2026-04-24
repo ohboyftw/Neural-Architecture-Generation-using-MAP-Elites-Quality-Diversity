@@ -10,7 +10,7 @@ An independent research project that automatically discovers diverse, high-perfo
 
 ## What it does
 
-Instead of designing a single best architecture, NAG-ME-QD maintains an archive of diverse high-performing architectures, each occupying a unique region of a 32-dimensional behavior space. This means the system discovers many creative solutions rather than converging on one.
+Instead of designing a single best architecture, NAG-ME-QD maintains an archive of diverse high-performing architectures, each occupying a unique region of a behavior space (5D in the legacy code — see note below). This means the system discovers many creative solutions rather than converging on one.
 
 The core loop:
 1. Generate candidate architectures (random init or mutation of existing elites)
@@ -35,7 +35,7 @@ Experiment run: 20 MAP-Elites iterations, zero-shot evaluation mode, CIFAR-10
 
 Archive: 24 elites discovered, QD score 11.99, max fitness 0.612
 
-> **Note:** Results likely reflect basic CNN structure and training hyperparameters more than the NAS components — this is a known limitation of the current implementation.
+> **Note:** Results likely reflect basic CNN structure and training hyperparameters more than the NAS components — this was caused by silent shape-mismatch swallowing and an `AdaptiveChannelLayer` that created untrained adapters at runtime. P1.1 (2026-04-19) makes these failure modes visible (logged warning + explicit `requires_grad=False`) and exposes an `expected_inputs=` constructor path on `AdaptiveChannelLayer`; wiring that path through the 7 legacy operation classes is tracked for a follow-up. See `DESIGN.md` for the refactor in progress.
 
 Experiment data and trained weights are available on [Hugging Face](https://huggingface.co/datasets/Nozomi1856/NAG-MEQD-Experiment-Data).
 
@@ -47,14 +47,37 @@ Experiment data and trained weights are available on [Hugging Face](https://hugg
 nag-meqd/
 ├── README.md
 ├── LICENSE
+├── pyproject.toml
+├── requirements.txt
 ├── .gitignore
+├── DESIGN.md                               # Library refactor + integration design
 │
-├── NAG_MEQD_Complete_SelfContained.ipynb   ← start here
+├── NAG_MEQD_Complete_SelfContained.ipynb   ← start here for the legacy notebook
 │
-├── nag_mapelites_qd.py                     # Core: architecture specs, cells, operations, training
-├── nag_mapelites_qd_part2.py               # Core: evaluator, mutator, MAP-Elites grid
-└── nag_behavior_space_32d.py               # 32D behavior space, ResultsTracker, SparseArchiveGrid
+├── nag_mapelites_qd.py                     # Legacy: architecture specs, cells, operations
+├── nag_mapelites_qd_part2.py               # Legacy: evaluator, mutator, MAP-Elites
+├── nag_mapelites_qd_main.py                # Legacy: pipeline orchestration + baselines
+│
+├── nagme/                                  # Reusable MAP-Elites engine
+│   ├── core.py                             # Genome, Mutator, FitnessResult protocols
+│   ├── mapelites.py                        # Generic Grid + Searcher
+│   └── integrations/
+│       ├── nagme_native.py                 # Wrapper around the legacy arch space
+│       ├── openmythos.py                   # NAS over OpenMythos config space
+│       ├── dspy_mutator.py                 # LM-guided mutator (DSPy)
+│       ├── dspy_seeder.py                  # RLM literature → genomes
+│       └── dspy_behavior_discovery.py      # RLM behavior-space discovery
+│
+├── examples/
+│   └── openmythos_search.py                # Runnable end-to-end demo
+│
+└── tests/                                  # Smoke tests for every contract boundary
 ```
+
+**Behavior space:** 5 dimensions in the legacy code (depth_ratio, conv_ratio,
+transformer_ratio, recurrent_ratio, connectivity). The original "32D" claim was
+aspirational — never implemented. The new `nagme/` engine is generic over
+behavior dimensionality; integrations declare their own.
 
 ---
 
@@ -72,13 +95,25 @@ The recommended way to run this is via the included Colab notebook, which handle
 ## Local setup
 
 ```bash
-git clone https://github.com/[YOUR_USERNAME]/nag-meqd.git
-cd nag-meqd
-pip install torch torchvision numpy tqdm
-python nag_mapelites_qd_main_updated.py
+git clone https://github.com/Nozomi1856/Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity.git
+cd Neural-Architecture-Generation-using-MAP-Elites-Quality-Diversity
+
+# Editable install of the new nagme/ library
+pip install -e .
+
+# Or for the legacy scripts only:
+pip install -r requirements.txt
+
+# Run legacy pipeline
+python nag_mapelites_qd_main.py --version v1 --quick
+
+# Run new OpenMythos search demo
+# Pin to a known-good OpenMythos commit before running:
+#   pip install 'git+https://github.com/kyegomez/OpenMythos.git@COMMIT_SHA'
+python examples/openmythos_search.py
 ```
 
-Requires Python 3.8+, PyTorch 1.12+. GPU recommended but not required.
+Requires Python 3.10+, PyTorch 2.1+. GPU recommended but not required.
 
 ---
 
@@ -94,7 +129,7 @@ Three operation types across cells:
 - Transformer (multi-head attention, feedforward)
 - Recurrent (LSTM, GRU)
 
-Behavior space: 32 dimensions characterizing each architecture across topology, operation mix, parameter count, depth, skip connections, and more.
+Behavior space (legacy code): 5 dimensions — depth_ratio, conv_ratio, transformer_ratio, recurrent_ratio, connectivity. The `nagme/` engine is generic over behavior dimensionality; each integration declares its own descriptor.
 
 ---
 
